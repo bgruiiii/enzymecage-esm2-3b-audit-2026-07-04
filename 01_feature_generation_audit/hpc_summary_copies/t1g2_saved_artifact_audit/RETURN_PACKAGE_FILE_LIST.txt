@@ -1,0 +1,7 @@
+logs/t1g2_116459678.err	0 bytes
+logs/t1g2_116459678.out	6619 bytes
+outputs/saved_artifact_audit_detail.csv	1053 bytes
+p0_esm3b_t1g2_saved_artifact_audit.json	6468 bytes
+P0_ESM3B_T1G2_SAVED_ARTIFACT_AUDIT.md	1106 bytes
+scripts/esm3b_t1g2_saved_artifact_audit.py	12834 bytes
+scripts/run_t1g2_saved_artifact_audit.sbatch	2615 bytes

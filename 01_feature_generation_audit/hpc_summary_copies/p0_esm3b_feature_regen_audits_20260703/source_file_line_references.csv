@@ -1,0 +1,140 @@
+file,line,pattern,text
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,96,esmc_600m,"    model = ESMC.from_pretrained(""esmc_600m"").to(device)  # or ""cpu"""
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,123,seq_to_feature,"        seq_to_feature = pkl.load(open(esm_mean_feat_path, ""rb""))"
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,125,seq_to_feature,        seq_to_feature = {}
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,136,representations,        # Extract per-residue representations
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,151,1152,"        # dim: (n,1152)"
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,152,node_feature,        node_feature = logits_output.embeddings[0].cpu()
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,154,node_feature,"        np.savez_compressed(save_path, node_feature=node_feature)"
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,154,np\.savez_compressed,"        np.savez_compressed(save_path, node_feature=node_feature)"
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,156,node_feature,        seq_to_feature[seq] = node_feature.mean(axis=0)
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,156,seq_to_feature,        seq_to_feature[seq] = node_feature.mean(axis=0)
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,156,mean\(axis=0\),        seq_to_feature[seq] = node_feature.mean(axis=0)
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,161,seq_to_feature,"        pkl.dump(seq_to_feature, f)"
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,178,esm2_t33_650M_UR50D,"    model, alphabet = esm.pretrained.esm2_t33_650M_UR50D()"
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,208,seq_to_feature,"        seq_to_feature = pkl.load(open(esm_mean_feat_path, ""rb""))"
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,210,seq_to_feature,        seq_to_feature = {}
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,226,representations,        # Extract per-residue representations
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,229,repr_layers,"                results = model(batch_tokens, repr_layers=[33], return_contacts=True)"
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,230,representations,"            token_representations = results[""representations""][33]"
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,239,representations,        sequence_representations = []
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,241,representations,            sequence_representations.append(
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,242,representations,"                token_representations[i, 1 : tokens_len - 1].cpu().numpy()"
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,244,representations,        node_feature = sequence_representations[0]
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,244,node_feature,        node_feature = sequence_representations[0]
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,246,node_feature,"        np.savez_compressed(save_path, node_feature=node_feature)"
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,246,np\.savez_compressed,"        np.savez_compressed(save_path, node_feature=node_feature)"
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,248,node_feature,        seq_to_feature[seq] = node_feature.mean(axis=0)
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,248,seq_to_feature,        seq_to_feature[seq] = node_feature.mean(axis=0)
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,248,mean\(axis=0\),        seq_to_feature[seq] = node_feature.mean(axis=0)
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,253,seq_to_feature,"        pkl.dump(seq_to_feature, f)"
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,554,node_feature,    uid_to_pocket_node_feature = {}
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,558,node_feature,        if uid in uid_to_pocket_node_feature:
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,563,node_feature,"        esm_node_feature = np.load(filepath)[""node_feature""]"
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,590,node_feature,            if max(sequence_indices) >= esm_node_feature.shape[0]:
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,593,node_feature,"                    f""{esm_node_feature.shape[0]}"""
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,595,node_feature,            pocket_node_feature = esm_node_feature[sequence_indices]
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,600,node_feature,        uid_to_pocket_node_feature[uid] = pocket_node_feature
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,602,node_feature,"    torch.save(uid_to_pocket_node_feature, save_path)"
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,603,node_feature,"    print(f""Save esm feature of {len(uid_to_pocket_node_feature)} pockets to {save_path}\n"")"
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,634,node_feature,        gvp_node_feature = gvp_feature[uid]
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,635,node_feature,        esm_node_feature = esm_feature[uid]
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,636,node_feature,        n_gvp_nodes = gvp_node_feature[0].shape[0]
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,637,node_feature,        n_esm_nodes = esm_node_feature.shape[0]
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,724,esm2_t33_650M_UR50D,    # esm_model = 'esm2_t33_650M_UR50D'
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,725,ESM-C_600M,"    esm_model = ""ESM-C_600M"""
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,732,node_feature,    esm_pocket_node_feature_path = os.path.join(
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,733,node_feature,"        protein_feature_dir, f""{esm_model}/pocket_node_feature/esm_node_feature.pt"""
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,748,node_feature,"    os.makedirs(os.path.dirname(esm_pocket_node_feature_path), exist_ok=True)"
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,769,esm2_t33_650M_UR50D,"    if esm_model == ""esm2_t33_650M_UR50D"":"
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,771,ESM-C_600M,"    elif esm_model == ""ESM-C_600M"":"
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,779,node_feature,"        esm_pocket_node_feature_path,"
+/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py,783,node_feature,"    check_pocket_feature(gvp_feat_path, esm_pocket_node_feature_path)"
+/public/home/acfbwjsi7s/EnzymeCAGE-master/enzymecage/model.py,149,ESM-C_600M,        if esm_model == 'ESM-C_600M':
+/public/home/acfbwjsi7s/EnzymeCAGE-master/enzymecage/model.py,150,esm_dim,            self.esm_dim = 1152
+/public/home/acfbwjsi7s/EnzymeCAGE-master/enzymecage/model.py,150,1152,            self.esm_dim = 1152
+/public/home/acfbwjsi7s/EnzymeCAGE-master/enzymecage/model.py,151,esm2_t33_650M_UR50D,        elif esm_model == 'esm2_t33_650M_UR50D' or not esm_model:
+/public/home/acfbwjsi7s/EnzymeCAGE-master/enzymecage/model.py,152,esm_dim,            self.esm_dim = 1280
+/public/home/acfbwjsi7s/EnzymeCAGE-master/enzymecage/model.py,158,esm_dim,            in_feat_dim += self.esm_dim
+/public/home/acfbwjsi7s/EnzymeCAGE-master/enzymecage/model.py,180,esm_dim,"        self.enzyme_transform_layer = nn.Linear(self.esm_dim + self.embed_dim, self.embed_dim)"
+/public/home/acfbwjsi7s/EnzymeCAGE-master/enzymecage/model.py,185,esm_dim,            enz_node_dim = self.esm_dim + self.embed_dim
+/public/home/acfbwjsi7s/EnzymeCAGE-master/enzymecage/model.py,244,node_feature,            esm_output = data['protein'].esm_node_feature
+/public/home/acfbwjsi7s/EnzymeCAGE-master/enzymecage/model.py,281,node_feature,"                infomation_fused, _ = self.interaction_model(enz_node_feature=enzyme_out_batched,"
+/public/home/acfbwjsi7s/EnzymeCAGE-master/enzymecage/model.py,282,node_feature,"                                   substrate_node_feature=subs_repr_batched,"
+/public/home/acfbwjsi7s/EnzymeCAGE-master/enzymecage/model.py,283,node_feature,"                                   product_node_feature=prods_repr_batched,"
+/public/home/acfbwjsi7s/EnzymeCAGE-master/enzymecage/model.py,284,node_feature,"                                   enz_node_feature_mask=enzyme_out_mask,"
+/public/home/acfbwjsi7s/EnzymeCAGE-master/enzymecage/model.py,285,node_feature,"                                   substrate_node_feature_mask=subs_repr_mask,"
+/public/home/acfbwjsi7s/EnzymeCAGE-master/enzymecage/model.py,286,node_feature,"                                   product_node_feature_mask=prods_repr_mask,"
+/public/home/acfbwjsi7s/EnzymeCAGE-master/enzymecage/dataset/geometric.py,136,node_feature,"    def __init__(self, df_data, protein_data, rxn_feat_path, mol_sdf_dir, pocket_node_feature, esm_feature_path=None, reacting_center_path=None, weight_col=None):"
+/public/home/acfbwjsi7s/EnzymeCAGE-master/enzymecage/dataset/geometric.py,144,node_feature,"        if isinstance(pocket_node_feature, str) and os.path.exists(pocket_node_feature):"
+/public/home/acfbwjsi7s/EnzymeCAGE-master/enzymecage/dataset/geometric.py,146,node_feature,"            self.pocket_node_feature = torch.load(pocket_node_feature, weights_only=False)"
+/public/home/acfbwjsi7s/EnzymeCAGE-master/enzymecage/dataset/geometric.py,147,node_feature,"        elif isinstance(pocket_node_feature, dict):"
+/public/home/acfbwjsi7s/EnzymeCAGE-master/enzymecage/dataset/geometric.py,148,node_feature,            self.pocket_node_feature = pocket_node_feature
+/public/home/acfbwjsi7s/EnzymeCAGE-master/enzymecage/dataset/geometric.py,150,node_feature,        self.esm_dim = list(pocket_node_feature.values())[0].shape[1]
+/public/home/acfbwjsi7s/EnzymeCAGE-master/enzymecage/dataset/geometric.py,150,esm_dim,        self.esm_dim = list(pocket_node_feature.values())[0].shape[1]
+/public/home/acfbwjsi7s/EnzymeCAGE-master/enzymecage/dataset/geometric.py,336,node_feature,"        data['protein'].esm_node_feature = torch.tensor(self.pocket_node_feature[uniprot_id], dtype=torch.float)"
+/public/home/acfbwjsi7s/EnzymeCAGE-master/enzymecage/dataset/geometric.py,338,node_feature,        n_nodes_esm = len(data['protein'].esm_node_feature)
+/public/home/acfbwjsi7s/EnzymeCAGE-master/enzymecage/dataset/geometric.py,359,esm_dim,            return torch.zeros(self.esm_dim)
+/public/home/acfbwjsi7s/EnzymeCAGE-master/enzymecage/dataset/geometric.py,362,node_feature,"def load_geometric_dataset(data_path, protein_gvp_feat, rxn_fp_path, mol_sdf_dir, esm_node_feature, esm_mean_feature_path, reaction_center_path, weight_col=None):"
+/public/home/acfbwjsi7s/EnzymeCAGE-master/enzymecage/dataset/geometric.py,372,node_feature,    intersect_proteins = set(protein_gvp_feat.keys()) & proteins & set(esm_node_feature.keys())
+/public/home/acfbwjsi7s/EnzymeCAGE-master/enzymecage/dataset/geometric.py,376,node_feature,"    gvp_dataset = GeometricDataset(df_data, protein_dict_train, rxn_fp_path, mol_sdf_dir, esm_node_feature, esm_mean_feature_path, reaction_center_path, weight_col)"
+/public/home/acfbwjsi7s/EnzymeCAGE-master/enzymecage/dataset/geometric.py,387,node_feature,"        esm_node_feature_path, "
+/public/home/acfbwjsi7s/EnzymeCAGE-master/enzymecage/dataset/geometric.py,398,node_feature,"    esm_node_feature = torch.load(esm_node_feature_path, weights_only=False)"
+/public/home/acfbwjsi7s/EnzymeCAGE-master/enzymecage/dataset/geometric.py,401,node_feature,"    train_set = load_geometric_dataset(train_path, protein_dict, rxn_fp_path, mol_sdf_dir, esm_node_feature, esm_mean_feature_path, reaction_center_path, weight_col)"
+/public/home/acfbwjsi7s/EnzymeCAGE-master/enzymecage/dataset/geometric.py,402,node_feature,"    valid_set = load_geometric_dataset(valid_path, protein_dict, rxn_fp_path, mol_sdf_dir, esm_node_feature, esm_mean_feature_path, reaction_center_path)"
+/public/home/acfbwjsi7s/EnzymeCAGE-master/enzymecage/dataset/geometric.py,403,node_feature,"    test_set = load_geometric_dataset(test_path, protein_dict, rxn_fp_path, mol_sdf_dir, esm_node_feature, esm_mean_feature_path, reaction_center_path)"
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/llm/esm/predict_embedding.py,154,representations,"    if init_emb is not None and model_args.embedding_complete and (""representations"" in embedding_type or ""matrix"" in embedding_type):"
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/llm/esm/predict_embedding.py,191,repr_layers,"                                                                           repr_layers=[-1],"
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/llm/esm/predict_embedding.py,209,repr_layers,"                                                                           repr_layers=[-1],"
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/llm/esm/predict_embedding.py,230,repr_layers,"                                                                           repr_layers=[-1],"
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/llm/esm/predict_embedding.py,248,repr_layers,"                                                                           repr_layers=[-1],"
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/llm/esm/predict_embedding.py,282,repr_layers,"                            repr_layers=[-1],"
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/llm/esm/predict_embedding.py,309,repr_layers,"                            repr_layers=[-1],"
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/llm/esm/predict_embedding.py,326,repr_layers,"                                                                                   repr_layers=[-1],"
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/llm/esm/predict_embedding.py,359,repr_layers,"                      repr_layers=[-1],"
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/llm/esm/predict_embedding.py,368,representations,    :param embedding_type: bos or representations
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/llm/esm/predict_embedding.py,369,repr_layers,    :param repr_layers: [-1]
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/llm/esm/predict_embedding.py,377,representations,"    assert ""bos"" in embedding_type or ""representations"" in embedding_type \"
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/llm/esm/predict_embedding.py,395,esm2_t36_3B_UR50D,"            llm_name = ""esm2_t36_3B_UR50D"""
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/llm/esm/predict_embedding.py,397,esm2_t36_3B_UR50D,"            global_model, global_alphabet = pretrained.load_model_and_alphabet(""esm2_t36_3B_UR50D"")"
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/llm/esm/predict_embedding.py,399,esm2_t33_650M_UR50D,"            llm_name = ""esm2_t33_650M_UR50D"""
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/llm/esm/predict_embedding.py,401,esm2_t33_650M_UR50D,"            global_model, global_alphabet = pretrained.load_model_and_alphabet(""esm2_t33_650M_UR50D"")"
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/llm/esm/predict_embedding.py,427,repr_layers,    assert all(-(global_model.num_layers + 1) <= i <= global_model.num_layers for i in repr_layers)
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/llm/esm/predict_embedding.py,428,repr_layers,    repr_layers = [(i + global_model.num_layers + 1) % (global_model.num_layers + 1) for i in repr_layers]
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/llm/esm/predict_embedding.py,438,repr_layers,"            out = global_model(tokens, repr_layers=repr_layers, return_contacts=False)"
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/llm/esm/predict_embedding.py,439,truncate_len,"            truncate_len = min(truncation_seq_length, len(raw_seqs[0]))"
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/llm/esm/predict_embedding.py,440,truncate_len,            processed_seq_len = truncate_len + 2
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/llm/esm/predict_embedding.py,441,representations,"            if ""representations"" in embedding_type or ""matrix"" in embedding_type:"
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/llm/esm/predict_embedding.py,443,representations,"                    embedding = out[""representations""][global_layer_size].to(device=""cpu"")[0, 1: truncate_len + 1].clone().numpy()"
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/llm/esm/predict_embedding.py,443,truncate_len,"                    embedding = out[""representations""][global_layer_size].to(device=""cpu"")[0, 1: truncate_len + 1].clone().numpy()"
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/llm/esm/predict_embedding.py,443,1\s*:\s*truncate_len\s*\+\s*1,"                    embedding = out[""representations""][global_layer_size].to(device=""cpu"")[0, 1: truncate_len + 1].clone().numpy()"
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/llm/esm/predict_embedding.py,445,representations,"                    embedding = out[""representations""][global_layer_size].to(device=""cpu"")[0, 1: truncate_len + 1].clone().numpy()"
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/llm/esm/predict_embedding.py,445,truncate_len,"                    embedding = out[""representations""][global_layer_size].to(device=""cpu"")[0, 1: truncate_len + 1].clone().numpy()"
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/llm/esm/predict_embedding.py,445,1\s*:\s*truncate_len\s*\+\s*1,"                    embedding = out[""representations""][global_layer_size].to(device=""cpu"")[0, 1: truncate_len + 1].clone().numpy()"
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/llm/esm/predict_embedding.py,446,representations,"                embeddings[""representations""] = embedding"
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/llm/esm/predict_embedding.py,448,representations,"                embedding = out[""representations""][global_layer_size].to(device=""cpu"")[0, 0].clone().numpy()"
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/llm/esm/predict_embedding.py,449,representations,"                embeddings[""bos_representations""] = embedding"
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/llm/esm/predict_embedding.py,556,repr_layers,"                                                           repr_layers=[-1],"
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/llm/esm/predict_embedding.py,569,repr_layers,"                                                           repr_layers=[-1],"
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/llm/esm/predict_embedding.py,590,repr_layers,"                                                   repr_layers=[-1],"
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/encoder.py,44,representations,"    if init_emb is not None and embedding_complete and (""representations"" in embedding_type or ""matrix"" in embedding_type):"
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/encoder.py,81,repr_layers,"                                                                               repr_layers=[-1],"
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/encoder.py,99,repr_layers,"                                                                               repr_layers=[-1],"
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/encoder.py,120,repr_layers,"                                                                               repr_layers=[-1],"
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/encoder.py,138,repr_layers,"                                                                               repr_layers=[-1],"
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/encoder.py,172,repr_layers,"                            repr_layers=[-1],"
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/encoder.py,199,repr_layers,"                            repr_layers=[-1],"
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/encoder.py,216,repr_layers,"                                                                                       repr_layers=[-1],"
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/encoder.py,380,repr_layers,"                    repr_layers=[-1],"
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/encoder.py,397,repr_layers,"                        repr_layers=[-1],"
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/lucaprot/models/lucaprot.py,68,GlobalMaskValueAttentionPooling1D,        return GlobalMaskValueAttentionPooling1D(embed_size=hidden_size)
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/lucaprot/models/lucaprot.py,195,embedding_pooler,"            self.embedding_pooler = create_pooler(pooler_type=""embedding"","
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/lucaprot/models/lucaprot.py,526,embedding_pooler,            if self.embedding_pooler is not None:
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/lucaprot/models/lucaprot.py,527,embedding_pooler,"                embedding_pooled_output = self.embedding_pooler(matrices, mask=matrix_attention_masks)"
+/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/lucaprot/models/lucaprot.py,535,embedding_pooled_vec,"                embedding_info[""embedding_pooled_vec""] = embedding_pooled_output.clone().cpu().detach().numpy()"
+/public/home/acfbwjsi7s/lucapcycle_seq_matrix_m1_m2_official_2026-06-26/features/gateF3_full195743_embeddings_20260628_195812/scripts/export_feature_shard.py,128,embedding_pooled_vec,"        mandatory = [""embedding_pooled_vec"", ""seq_pooled_vec"", ""concat_pooled_vec""]"
+/public/home/acfbwjsi7s/lucapcycle_seq_matrix_m1_m2_official_2026-06-26/features/gateF3_full195743_embeddings_20260628_195812/scripts/export_feature_shard.py,273,embedding_pooled_vec,"        all_emb_pooled.append(embedding_info[""embedding_pooled_vec""])"
+/public/home/acfbwjsi7s/lucapcycle_seq_matrix_m1_m2_official_2026-06-26/features/gateF3_full195743_embeddings_20260628_195812/scripts/export_feature_shard.py,296,embedding_pooled_vec,"        embedding_pooled_vec=emb_pooled_arr,"
+/public/home/acfbwjsi7s/lucapcycle_seq_matrix_m1_m2_official_2026-06-26/features/gateF3_full195743_embeddings_20260628_195812/scripts/export_feature_shard.py,390,embedding_pooled_vec,"    mandatory_keys = [""embedding_pooled_vec"", ""seq_pooled_vec"", ""concat_pooled_vec""]"
+/public/home/acfbwjsi7s/lucapcycle_seq_matrix_m1_m2_official_2026-06-26/features/gateF3_full195743_embeddings_20260628_195812/scripts/export_feature_shard.py,392,embedding_pooled_vec,"        ""embedding_pooled_vec"": (len(uids_arr), 2560),"
+/public/home/acfbwjsi7s/lucapcycle_seq_matrix_m1_m2_official_2026-06-26/features/gateF3_full195743_embeddings_20260628_195812/scripts/export_feature_shard.py,392,2560,"        ""embedding_pooled_vec"": (len(uids_arr), 2560),"

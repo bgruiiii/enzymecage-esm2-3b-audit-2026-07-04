@@ -1,0 +1,244 @@
+{
+  "alphabet_cls_idx": 0,
+  "alphabet_eos_idx": 2,
+  "alphabet_padding_idx": 1,
+  "blockers": [
+    "uid_failed:Q5FRT2"
+  ],
+  "device": "cuda",
+  "esm_version": "2.0.0",
+  "expected_dim": 2560,
+  "final_root": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1g_tiny_final_contract_export/outputs/feature/protein/ESM2_3B",
+  "golden_indices_csv": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1d3_golden_index_tiny_pocket/outputs/golden_pocket_indices.csv",
+  "host": "f13r4n00",
+  "model_name": "esm2_t36_3B_UR50D",
+  "no_full_extraction_executed": true,
+  "no_training_executed": true,
+  "outputs": {
+    "detail_csv": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1g_tiny_final_contract_export/outputs/tiny_final_contract_export_detail.csv",
+    "detail_csv_sha256": "e7451c34cf472c33d1588a27eca6e25df3375226d827e1aa2ff69d10541b1b7b",
+    "detail_csv_size_bytes": 663,
+    "esm_node_feature_pt": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1g_tiny_final_contract_export/outputs/feature/protein/ESM2_3B/pocket_node_feature/esm_node_feature.pt",
+    "esm_node_feature_pt_sha256": "8be0b5a433f87b7e2b90f396d23f41c5de529bd4fd1f60dd1f1eb963b33ce393",
+    "esm_node_feature_pt_size_bytes": 1159002,
+    "final_root": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1g_tiny_final_contract_export/outputs/feature/protein/ESM2_3B",
+    "node_dir": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1g_tiny_final_contract_export/outputs/feature/protein/ESM2_3B/node_level",
+    "seq2feature_pkl": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1g_tiny_final_contract_export/outputs/feature/protein/ESM2_3B/protein_level/seq2feature.pkl",
+    "seq2feature_pkl_sha256": "7677e5b861516bcdac3a927723071c2029bf87a9a67cfbc2dbf183322637fce8",
+    "seq2feature_pkl_size_bytes": 53481
+  },
+  "per_uid_results": [
+    {
+      "bos_cls_selected_count": 1,
+      "eos_selected_count": 0,
+      "golden_index_count": 4,
+      "golden_indices_first30": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "node_file": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1g_tiny_final_contract_export/outputs/feature/protein/ESM2_3B/node_level/P20903.npz",
+      "node_shape": [
+        22,
+        2560
+      ],
+      "node_vs_t1e_max_abs_diff": 3.814697265625e-06,
+      "pocket_shape": [
+        4,
+        2560
+      ],
+      "pocket_vs_saved_node_slice_max_abs_diff": 0.0,
+      "pocket_vs_t1e_max_abs_diff": 9.5367431640625e-07,
+      "protein_shape": [
+        2560
+      ],
+      "residue_selected_count": 3,
+      "seq2feature_vs_saved_node_mean_max_abs_diff": 0.0,
+      "sequence_length": 20,
+      "status": "PASS",
+      "uid": "P20903"
+    },
+    {
+      "bos_cls_selected_count": 1,
+      "eos_selected_count": 0,
+      "golden_index_count": 34,
+      "golden_indices_first30": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "node_file": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1g_tiny_final_contract_export/outputs/feature/protein/ESM2_3B/node_level/Q7NL66.npz",
+      "node_shape": [
+        246,
+        2560
+      ],
+      "node_vs_t1e_max_abs_diff": 7.212162017822266e-06,
+      "pocket_shape": [
+        34,
+        2560
+      ],
+      "pocket_vs_saved_node_slice_max_abs_diff": 0.0,
+      "pocket_vs_t1e_max_abs_diff": 4.76837158203125e-06,
+      "protein_shape": [
+        2560
+      ],
+      "residue_selected_count": 33,
+      "seq2feature_vs_saved_node_mean_max_abs_diff": 0.0,
+      "sequence_length": 244,
+      "status": "PASS",
+      "uid": "Q7NL66"
+    },
+    {
+      "bos_cls_selected_count": 1,
+      "eos_selected_count": 0,
+      "golden_index_count": 33,
+      "golden_indices_first30": [
+        10,
+        11,
+        12,
+        13,
+        0,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        1,
+        21,
+        22,
+        23,
+        24,
+        25,
+        2,
+        3,
+        4,
+        26,
+        5,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        6
+      ],
+      "node_file": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1g_tiny_final_contract_export/outputs/feature/protein/ESM2_3B/node_level/B8GXA8.npz",
+      "node_shape": [
+        333,
+        2560
+      ],
+      "node_vs_t1e_max_abs_diff": 0.0,
+      "pocket_shape": [
+        33,
+        2560
+      ],
+      "pocket_vs_saved_node_slice_max_abs_diff": 0.0,
+      "pocket_vs_t1e_max_abs_diff": 0.0,
+      "protein_shape": [
+        2560
+      ],
+      "residue_selected_count": 32,
+      "seq2feature_vs_saved_node_mean_max_abs_diff": 0.0,
+      "sequence_length": 331,
+      "status": "PASS",
+      "uid": "B8GXA8"
+    },
+    {
+      "error": "RuntimeError('saved node differs from T1-E for Q5FRT2: max_abs=1.14441e-05')",
+      "sequence_length": 427,
+      "status": "FAIL",
+      "uid": "Q5FRT2"
+    },
+    {
+      "bos_cls_selected_count": 1,
+      "eos_selected_count": 0,
+      "golden_index_count": 23,
+      "golden_indices_first30": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "node_file": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1g_tiny_final_contract_export/outputs/feature/protein/ESM2_3B/node_level/Q6CPV1.npz",
+      "node_shape": [
+        1002,
+        2560
+      ],
+      "node_vs_t1e_max_abs_diff": 0.0,
+      "pocket_shape": [
+        23,
+        2560
+      ],
+      "pocket_vs_saved_node_slice_max_abs_diff": 0.0,
+      "pocket_vs_t1e_max_abs_diff": 0.0,
+      "protein_shape": [
+        2560
+      ],
+      "residue_selected_count": 22,
+      "seq2feature_vs_saved_node_mean_max_abs_diff": 0.0,
+      "sequence_length": 1000,
+      "status": "PASS",
+      "uid": "Q6CPV1"
+    }
+  ],
+  "python": "/public/home/acfbwjsi7s/envs/lucapcycle_m2/bin/python",
+  "python_version": "3.9.23 (main, Jun  5 2025, 13:40:20) \n[GCC 11.2.0]",
+  "repr_layer": 36,
+  "scope": "T1-G tiny final-contract ESM-2 3B export and saved-file audit",
+  "selected_uid_count": 5,
+  "selected_uids_csv": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1c_tiny_inference/outputs/selected_uids.csv",
+  "status": "T1G_BLOCKED",
+  "t1e_untrimmed_node_dir": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1e_special_token_coordinate_audit/outputs/untrimmed_node_level",
+  "t1e_untrimmed_pocket_pt": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1e_special_token_coordinate_audit/outputs/sample_esm2_3b_untrimmed_pocket_node_feature.pt",
+  "torch_version": "1.13.1",
+  "warnings": []
+}

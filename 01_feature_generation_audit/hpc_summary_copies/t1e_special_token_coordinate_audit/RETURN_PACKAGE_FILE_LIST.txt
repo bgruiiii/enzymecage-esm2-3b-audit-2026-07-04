@@ -1,0 +1,14 @@
+logs/t1e_116458469.err	0 bytes
+logs/t1e_116458469.out	10840 bytes
+outputs/sample_esm2_3b_untrimmed_pocket_node_feature.pt	1159262 bytes
+outputs/special_token_coordinate_detail.csv	1206 bytes
+outputs/untrimmed_node_level/B8GXA8.npz	3166704 bytes
+outputs/untrimmed_node_level/P20903.npz	209550 bytes
+outputs/untrimmed_node_level/Q5FRT2.npz	4080847 bytes
+outputs/untrimmed_node_level/Q6CPV1.npz	9531120 bytes
+outputs/untrimmed_node_level/Q7NL66.npz	2341728 bytes
+p0_esm3b_t1e_special_token_coordinate_audit.json	10503 bytes
+P0_ESM3B_T1E_SPECIAL_TOKEN_COORDINATE_AUDIT.md	1210 bytes
+RETURN_PACKAGE_SIZE.txt	163 bytes
+scripts/esm3b_t1e_special_token_coordinate_audit.py	13783 bytes
+scripts/run_t1e_special_token_coordinate_audit.sbatch	3135 bytes

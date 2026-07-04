@@ -1,0 +1,10 @@
+logs/t1d3_116414076.err	0 bytes
+logs/t1d3_116414076.out	8961 bytes
+logs/t1d3_run.err	649 bytes
+logs/t1d3_run.out	0 bytes
+outputs/corrected_sample_esm_node_feature.pt	1159185 bytes
+outputs/golden_pocket_indices.csv	846 bytes
+p0_esm3b_t1d3_golden_index_tiny_pocket_audit.json	8665 bytes
+P0_ESM3B_T1D3_GOLDEN_INDEX_TINY_POCKET_AUDIT.md	786 bytes
+scripts/esm3b_t1d3_golden_index_tiny_pocket.py	13405 bytes
+scripts/run_t1d3_golden_index_tiny_pocket.sbatch	3111 bytes

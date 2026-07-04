@@ -1,0 +1,166 @@
+{
+  "blockers": [],
+  "gvp_manifest": "/public/home/acfbwjsi7s/bio_vector_full_run_2026-06-04/data/reaction_enzyme_microbe_training_clean_2026-06-01_LOCAL/features/enzyme/gvp_pocket_features/gvp_manifest.json",
+  "host": "f13r4n00",
+  "no_esm_inference_executed": true,
+  "no_luca_pooling_or_m1_m2_concat": true,
+  "no_training_executed": true,
+  "old_esm_counts_csv": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_stepwise_audits_20260702/step4_esm_pocket_node_array/outputs/esm_pocket_node_counts.csv",
+  "outputs": {
+    "esm3b_pocket_node_counts_csv": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1d_tiny_pocket/outputs/esm3b_pocket_node_counts.csv",
+    "esm3b_pocket_node_counts_csv_sha256": "fd1a0c3f760356b5fa3f1209a90c1c0a63c9c38648e95846bef20664a95d027f",
+    "esm3b_pocket_node_counts_csv_size_bytes": 1188,
+    "pt_key_count": 5,
+    "sample_esm_node_feature_pt": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1d_tiny_pocket/outputs/sample_esm_node_feature.pt",
+    "sample_esm_node_feature_pt_sha256": "f1133b7352cde5e72d360fed909797b3e2ba0b5457985e26880ebf5a49c524aa",
+    "sample_esm_node_feature_pt_size_bytes": 1159115
+  },
+  "per_uid_results": [
+    {
+      "gvp_edge_count": 12,
+      "gvp_shard": "gvp_part_0087.pt",
+      "mapped_sequence_index_count": 4,
+      "mapping_rule": "PDB chain A residue number -> contiguous 0-based sequence index",
+      "max_sequence_index": 3,
+      "min_sequence_index": 0,
+      "pdb_chain_a_residue_count": 4,
+      "pdb_file": "/public/home/acfbwjsi7s/bio_vector_full_run_2026-06-04/data/reaction_enzyme_microbe_training_clean_2026-06-01_LOCAL/features/enzyme/pocket_pdb/P20903_pocket.pdb",
+      "pocket_feature_dtype": "float32",
+      "pocket_feature_finite": true,
+      "pocket_feature_shape": [
+        4,
+        2560
+      ],
+      "pocket_node_count_esm3b": 4,
+      "pocket_node_count_gvp": 4,
+      "pocket_node_count_old_esmc": 4,
+      "pocket_residue_count_from_info": 4,
+      "sequence_length": 20,
+      "status": "PASS",
+      "t1c_node_shape": [
+        20,
+        2560
+      ],
+      "uid": "P20903"
+    },
+    {
+      "gvp_edge_count": 1020,
+      "gvp_shard": "gvp_part_0158.pt",
+      "mapped_sequence_index_count": 34,
+      "mapping_rule": "PDB chain A residue number -> contiguous 0-based sequence index",
+      "max_sequence_index": 33,
+      "min_sequence_index": 0,
+      "pdb_chain_a_residue_count": 34,
+      "pdb_file": "/public/home/acfbwjsi7s/bio_vector_full_run_2026-06-04/data/reaction_enzyme_microbe_training_clean_2026-06-01_LOCAL/features/enzyme/pocket_pdb/Q7NL66_pocket.pdb",
+      "pocket_feature_dtype": "float32",
+      "pocket_feature_finite": true,
+      "pocket_feature_shape": [
+        34,
+        2560
+      ],
+      "pocket_node_count_esm3b": 34,
+      "pocket_node_count_gvp": 34,
+      "pocket_node_count_old_esmc": 34,
+      "pocket_residue_count_from_info": 34,
+      "sequence_length": 244,
+      "status": "PASS",
+      "t1c_node_shape": [
+        244,
+        2560
+      ],
+      "uid": "Q7NL66"
+    },
+    {
+      "gvp_edge_count": 990,
+      "gvp_shard": "gvp_part_0064.pt",
+      "mapped_sequence_index_count": 33,
+      "mapping_rule": "PDB chain A residue number -> contiguous 0-based sequence index",
+      "max_sequence_index": 32,
+      "min_sequence_index": 0,
+      "pdb_chain_a_residue_count": 33,
+      "pdb_file": "/public/home/acfbwjsi7s/bio_vector_full_run_2026-06-04/data/reaction_enzyme_microbe_training_clean_2026-06-01_LOCAL/features/enzyme/pocket_pdb/B8GXA8_pocket.pdb",
+      "pocket_feature_dtype": "float32",
+      "pocket_feature_finite": true,
+      "pocket_feature_shape": [
+        33,
+        2560
+      ],
+      "pocket_node_count_esm3b": 33,
+      "pocket_node_count_gvp": 33,
+      "pocket_node_count_old_esmc": 33,
+      "pocket_residue_count_from_info": 33,
+      "sequence_length": 331,
+      "status": "PASS",
+      "t1c_node_shape": [
+        331,
+        2560
+      ],
+      "uid": "B8GXA8"
+    },
+    {
+      "gvp_edge_count": 342,
+      "gvp_shard": "gvp_part_0139.pt",
+      "mapped_sequence_index_count": 19,
+      "mapping_rule": "PDB chain A residue number -> contiguous 0-based sequence index",
+      "max_sequence_index": 18,
+      "min_sequence_index": 0,
+      "pdb_chain_a_residue_count": 19,
+      "pdb_file": "/public/home/acfbwjsi7s/bio_vector_full_run_2026-06-04/data/reaction_enzyme_microbe_training_clean_2026-06-01_LOCAL/features/enzyme/pocket_pdb/Q5FRT2_pocket.pdb",
+      "pocket_feature_dtype": "float32",
+      "pocket_feature_finite": true,
+      "pocket_feature_shape": [
+        19,
+        2560
+      ],
+      "pocket_node_count_esm3b": 19,
+      "pocket_node_count_gvp": 19,
+      "pocket_node_count_old_esmc": 19,
+      "pocket_residue_count_from_info": 19,
+      "sequence_length": 427,
+      "status": "PASS",
+      "t1c_node_shape": [
+        427,
+        2560
+      ],
+      "uid": "Q5FRT2"
+    },
+    {
+      "gvp_edge_count": 506,
+      "gvp_shard": "gvp_part_0149.pt",
+      "mapped_sequence_index_count": 23,
+      "mapping_rule": "PDB chain A residue number -> contiguous 0-based sequence index",
+      "max_sequence_index": 22,
+      "min_sequence_index": 0,
+      "pdb_chain_a_residue_count": 23,
+      "pdb_file": "/public/home/acfbwjsi7s/bio_vector_full_run_2026-06-04/data/reaction_enzyme_microbe_training_clean_2026-06-01_LOCAL/features/enzyme/pocket_pdb/Q6CPV1_pocket.pdb",
+      "pocket_feature_dtype": "float32",
+      "pocket_feature_finite": true,
+      "pocket_feature_shape": [
+        23,
+        2560
+      ],
+      "pocket_node_count_esm3b": 23,
+      "pocket_node_count_gvp": 23,
+      "pocket_node_count_old_esmc": 23,
+      "pocket_residue_count_from_info": 23,
+      "sequence_length": 1000,
+      "status": "PASS",
+      "t1c_node_shape": [
+        1000,
+        2560
+      ],
+      "uid": "Q6CPV1"
+    }
+  ],
+  "pocket_info": "/public/home/acfbwjsi7s/bio_vector_full_run_2026-06-04/data/reaction_enzyme_microbe_training_clean_2026-06-01_LOCAL/features/enzyme/pocket_info.csv",
+  "pocket_pdb_dir": "/public/home/acfbwjsi7s/bio_vector_full_run_2026-06-04/data/reaction_enzyme_microbe_training_clean_2026-06-01_LOCAL/features/enzyme/pocket_pdb",
+  "python": "/public/home/acfbwjsi7s/envs/lucapcycle_m2/bin/python",
+  "python_version": "3.9.23 (main, Jun  5 2025, 13:40:20) \n[GCC 11.2.0]",
+  "scope": "T1-D tiny ESM-3B pocket extraction and GVP alignment; no ESM inference; no training",
+  "selected_uid_count": 5,
+  "selected_uids_csv": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1c_tiny_inference/outputs/selected_uids.csv",
+  "status": "T1D_PASS_PENDING_LOCAL_REVIEW",
+  "t1c_node_dir": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1c_tiny_inference/outputs/node_level",
+  "t1c_root": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1c_tiny_inference",
+  "warnings": []
+}

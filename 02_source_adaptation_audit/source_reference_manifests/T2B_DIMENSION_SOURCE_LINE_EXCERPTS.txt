@@ -1,0 +1,358 @@
+   118	class EnzymeCAGE(BaseModel):
+   119	    def __init__(
+   120	        self, 
+   121	        use_esm=True, 
+   122	        use_structure=True, 
+   123	        use_drfp=True, 
+   124	        use_prods_info=True, 
+   125	        esm_model=None,
+   126	        interaction_method='geo-enhanced-interaction',
+   127	        rxn_inner_interaction=True,
+   128	        pocket_inner_interaction=True,
+   129	        hidden_dims=[3840, 2048, 1024], 
+   130	        dropout=0.2, 
+   131	        sigmoid_readout=False,
+   132	        device='cpu'
+   133	        ):
+   134	        super(EnzymeCAGE, self).__init__()
+   135	        self.use_esm = use_esm
+   136	        self.use_structure = use_structure
+   137	        self.use_drfp = use_drfp
+   138	        self.use_prods_info = use_prods_info
+   139	        self.interaction_method = interaction_method
+   140	        self.rxn_inner_interaction = rxn_inner_interaction
+   141	        self.pocket_inner_interaction = pocket_inner_interaction
+   142	        self.embed_dim = 128
+   143	        self.pair_repr_dim = 32
+   144	        self.attention_output_dim = 128
+   145	        self.model_device = device
+   146	        self.sigmoid_readout = sigmoid_readout
+   147	        self.dis_onehot_class = 16
+   148	
+   149	        if esm_model == 'ESM-C_600M':
+   150	            self.esm_dim = 1152
+   151	        elif esm_model == 'esm2_t33_650M_UR50D' or not esm_model:
+   152	            self.esm_dim = 1280
+   153	        else:
+   154	            raise ValueError('Invalid ESM model name')
+   155	
+   156	        in_feat_dim = 0
+   157	        if self.use_esm:
+   158	            in_feat_dim += self.esm_dim
+   159	        if self.use_structure:
+   160	            if self.interaction_method == 'geo-enhanced-interaction':
+   161	                in_feat_dim += self.attention_output_dim * 4
+   162	            elif self.interaction_method == 'no_interaction':
+   163	                in_feat_dim += self.embed_dim * 3
+   164	
+   165	        # reaction feature
+   166	        if self.use_drfp:
+   167	            in_feat_dim += 2048
+   168	        
+   169	        if not self.use_prods_info:
+   170	            print('Ignore product information of reaction!')
+   171	            if self.interaction_method == 'geo-enhanced-interaction':
+   172	                in_feat_dim -= self.attention_output_dim * 2
+   173	            elif self.interaction_method == 'no_interaction':
+   174	                in_feat_dim -= self.embed_dim
+   175	
+   176	        self.molecule_encoder = SchNet(hidden_channels=self.embed_dim).to(device)
+   177	        self.mol_repr_layer_norm = nn.LayerNorm(self.embed_dim)
+   178	        
+   179	        self.gvp_encoder = GVP_embedding((6, 3), (self.embed_dim//2, 16), (32, 1), (32, 1), seq_in=False)
+   180	        self.enzyme_transform_layer = nn.Linear(self.esm_dim + self.embed_dim, self.embed_dim)
+   181	        
+   182	        self.pair_repr_linear = nn.Linear(self.dis_onehot_class, 32)
+   183	
+   184	        if self.interaction_method == 'geo-enhanced-interaction':
+   185	            enz_node_dim = self.esm_dim + self.embed_dim
+   186	            enzyme_attn_embed_dim = 512
+   187	            self.enzyme_attention = MultiHeadAttention(num_heads=8, embed_dim=enzyme_attn_embed_dim, input_dim=enz_node_dim)
+   188	            self.substrate_attention = MultiHeadAttention(num_heads=8, embed_dim=self.embed_dim, input_dim=self.embed_dim)
+   189	            
+   190	            if self.rxn_inner_interaction:
+   191	                self.reaction_cross_attn = CrossAttention(self.embed_dim, self.embed_dim, self.embed_dim)
+   192	            
+   193	            self.interaction_model = EnzymeCompoundCrossAttention(enzyme_attn_embed_dim, self.embed_dim, self.attention_output_dim, self.use_prods_info)
+   194	            
+   195	        elif self.interaction_method == 'no_interaction':
+   196	            pass
+   197	        else:
+   198	            raise ValueError(f'infomation fusion method not supported: {self.interaction_method}')
+   199	        
+   200	        print(f'in_feat_dim: {in_feat_dim}')
+   201	        assert in_feat_dim > 0
+   202	        hidden_dims[0] = in_feat_dim
+   203	        
+   204	        self.dropout = nn.Dropout2d(p=dropout)
+   205	        
+   206	        layer1 = nn.Sequential(
+   207	            nn.BatchNorm1d(hidden_dims[0]),
+   208	            nn.Dropout(dropout),
+   209	            nn.Linear(hidden_dims[0], hidden_dims[1]),
+   210	            nn.LeakyReLU()
+   238	        if self.use_structure:
+   239	            nodes = (data['protein']['node_s'], data['protein']['node_v'])
+   240	            edges = (data[("protein", "p2p", "protein")]["edge_s"], data[("protein", "p2p", "protein")]["edge_v"])
+   241	            enzyme_batch = data['protein'].batch
+   242	            gvp_output = self.gvp_encoder(nodes, data[("protein", "p2p", "protein")]["edge_index"], edges)
+   243	                        
+   244	            esm_output = data['protein'].esm_node_feature
+   245	            enzyme_output = torch.cat([gvp_output, esm_output], dim=-1)
+   246	            enzyme_out_batched, enzyme_out_mask = to_dense_batch(enzyme_output, enzyme_batch)
+   247	            
+   248	            substrates_repr, products_repr = self.encode_molecule(data)
+   249	            subs_repr_batched, subs_repr_mask = to_dense_batch(substrates_repr, data['substrates'].batch)
+   250	            prods_repr_batched, prods_repr_mask = to_dense_batch(products_repr, data['products'].batch)
+   251	            
+   252	            
+   253	            if self.interaction_method == 'geo-enhanced-interaction':
+   254	                
+   255	                # Geometry attention part
+   256	                p_coords_batched, p_coords_mask = to_dense_batch(data.node_xyz, data['protein'].batch)
+   257	                _, protein_dis_pair = get_dis_pair(p_coords_batched, bin_size=2, bin_min=-1, bin_max=30, num_classes=self.dis_onehot_class)
+   258	                
+   259	                if self.pocket_inner_interaction:
+   260	                    protein_attn_bias = 1 - protein_dis_pair / 30
+   261	                else:
+   262	                    protein_attn_bias = None
+   263	                enzyme_out_batched, _ = self.enzyme_attention(enzyme_out_batched, enzyme_out_batched, enzyme_out_mask, attn_bias=protein_attn_bias, return_weights=True)
+   264	                
+   265	                subs_reacting_center, subs_mask = to_dense_batch(data['substrates'].reacting_center, data['substrates'].batch)
+   266	                prods_reacting_center, prods_mask = to_dense_batch(data['products'].reacting_center, data['products'].batch)
+   267	                
+   268	                if self.rxn_inner_interaction:
+   269	                    substrate_weight = (subs_reacting_center * 0.5 + 0.1) * subs_mask
+   270	                    product_weight = (prods_reacting_center * 0.5 + 0.1) * prods_mask
+   271	                    rxn_interaction_weight = torch.einsum('bi,bj->bij', substrate_weight, product_weight)
+   272	                    subs_repr_batched, _ = self.reaction_cross_attn(subs_repr_batched, prods_repr_batched, prods_repr_batched, 
+   273	                                                                    subs_repr_mask, prods_repr_mask, rxn_interaction_weight)
+   274	                    
+   275	                    if self.use_prods_info:
+   276	                        prods_repr_batched, _ = self.reaction_cross_attn(prods_repr_batched, subs_repr_batched, subs_repr_batched, 
+   277	                                                                        prods_repr_mask, subs_repr_mask, rxn_interaction_weight.transpose(1, 2))
+   278	                    
+   279	                interaction_weight = calc_interaction_weight(p_coords_batched, p_coords_mask, subs_reacting_center, subs_mask)
+   280	                
+   281	                infomation_fused, _ = self.interaction_model(enz_node_feature=enzyme_out_batched,
+   282	                                   substrate_node_feature=subs_repr_batched,
+   283	                                   product_node_feature=prods_repr_batched,
+   284	                                   enz_node_feature_mask=enzyme_out_mask,
+   285	                                   substrate_node_feature_mask=subs_repr_mask,
+   286	                                   product_node_feature_mask=prods_repr_mask,
+   287	                                   interaction_weight=interaction_weight,
+   288	                                   return_weights=True)
+   289	                
+   290	            elif self.interaction_method == 'no_interaction':
+   291	                enzyme_out_batched = self.enzyme_transform_layer(enzyme_out_batched)
+   292	                infomation_fused = torch.cat([subs_repr_batched.mean(dim=1), enzyme_out_batched.mean(dim=1)], dim=1)
+   293	
+   294	            else:
+   295	                raise ValueError(f'infomation fusion method not supported: {self.interaction_method}')
+   296	            
+   297	            all_features.append(infomation_fused)
+   298	            
+   299	        if self.use_esm:
+   300	            esm_embedding, _ = to_dense_batch(data.esm_feature, data.esm_feature_batch)
+   301	            all_features.append(esm_embedding)
+   302	        
+   303	        if self.use_drfp:
+   304	            reaction_feature, _ = to_dense_batch(data.reaction_feature, data.reaction_feature_batch)
+   305	            all_features.append(reaction_feature)
+   306	
+     1	import copy
+     2	import sys
+     3	
+     4	import torch
+     5	import torch.nn as nn
+     6	from torch_geometric.utils import to_dense_batch
+     7	
+     8	from .base import BaseModel
+     9	
+    10	
+    11	class Baseline(BaseModel):
+    12	    def __init__(self, esm_model, hidden_dims=[3328, 2048], device='cpu', sigmoid_readout=False):
+    13	        super(Baseline, self).__init__()
+    14	        
+    15	        if esm_model == 'ESM-C_600M':
+    16	            self.esm_dim = 1152
+    17	        elif esm_model == 'esm2_t33_650M_UR50D' or not esm_model:
+    18	            self.esm_dim = 1280
+    19	        hidden_dims[0] = self.esm_dim + 2048
+    20	        
+    21	        self.mlp = nn.Sequential(
+    22	            nn.Linear(hidden_dims[0], hidden_dims[1]),
+    23	            nn.LeakyReLU(),
+    24	            nn.Linear(hidden_dims[1], 1)
+    25	        )
+    26	        self.model_device = device
+    27	        self.sigmoid_readout = sigmoid_readout
+    28	    
+    29	    def forward(self, data):
+    30	        esm_embedding, _ = to_dense_batch(data.esm_feature, data.esm_feature_batch)    
+    31	        reaction_feature, _ = to_dense_batch(data.reaction_feature, data.reaction_feature_batch)
+    32	        output = self.mlp(torch.cat([esm_embedding, reaction_feature], dim=-1))
+    33	        if self.sigmoid_readout:
+    34	            output = torch.sigmoid(output)
+    35	        return output.squeeze(-1)
+    36	    
+    37	    @torch.no_grad()
+    38	    def predict(self, dataloader):
+    39	        preds = []
+    40	        for batch in dataloader:
+    41	            pred = self.forward(batch.to(self.model_device))
+    42	            preds.append(pred)
+    43	        pred = torch.cat(preds)
+    44	        return pred
+    45	    
+    46	
+    47	
+   146	        if isinstance(pocket_node_feature, str) and os.path.exists(pocket_node_feature):
+   147	            print('Loading esm2 protein node feature...')
+   148	            self.pocket_node_feature = load_pocket_node_feature_data(pocket_node_feature)
+   149	        elif isinstance(pocket_node_feature, Mapping):
+   150	            self.pocket_node_feature = pocket_node_feature
+   151	            
+   152	        first_uid = next(iter(self.pocket_node_feature.keys()))
+   153	        self.esm_dim = self.pocket_node_feature[first_uid].shape[1]
+   154	        
+   155	        if isinstance(protein_data, str) and os.path.exists(protein_data):
+   156	            print('Loading preprocessed protein data...')
+   157	            self.protein_dict = load_protein_gvp_data(protein_data)
+   158	        elif isinstance(protein_data, Mapping):
+   159	            self.protein_dict = protein_data
+   160	        else:
+   161	            raise ValueError('Invalid protein data input')
+   162	
+   163	        self.esm_feat_dict = pkl.load(open(esm_feature_path, 'rb')) if esm_feature_path else None
+   164	
+   165	        print('Loading reaction feature dict...')
+   348	        return data
+   349	    
+   350	    def get_esm_feat(self, idx):
+   351	        if self.esm_feat_dict and self.seqs[idx] in self.esm_feat_dict:
+   352	            return torch.tensor(self.esm_feat_dict[self.seqs[idx]], dtype=torch.float)
+   353	            # return self.esm_feat_dict[self.seqs[idx]]
+   354	        else:
+   355	            print('ESM feature not found')
+   356	            return torch.zeros(self.esm_dim)
+   357	    
+   358	
+    64	    follow_batch = ['protein', 'reaction_feature', 'esm_feature', 'substrates', 'products']
+    65	    esm_model = None
+    66	    if hasattr(model_conf, 'esm_model'):
+    67	        esm_model = model_conf.esm_model
+    68	    model = EnzymeCAGE(
+    69	        use_esm=model_conf.use_esm,
+    70	        use_structure=model_conf.use_structure,
+    71	        use_drfp=model_conf.use_drfp,
+    72	        use_prods_info=model_conf.use_prods_info,
+    73	        esm_model=esm_model,
+    74	        interaction_method=model_conf.interaction_method,
+    75	        rxn_inner_interaction=model_conf.rxn_inner_interaction,
+    76	        pocket_inner_interaction=model_conf.pocket_inner_interaction,
+    77	        device=device
+    78	    )
+    79	    
+    80	    if hasattr(model_conf, 'pretrain_model') and model_conf.pretrain_model:
+    81	        if os.path.exists(model_conf.pretrain_model):
+    82	            pretrain_model = torch.load(model_conf.pretrain_model, map_location=device)
+    83	            model.load_state_dict(pretrain_model)
+    84	            print(f'Load pretrained model from {model_conf.pretrain_model}')
+    85	        else:
+    86	            raise FileNotFoundError(f'Pretrain model not found: {model.pretrain_model}')
+    87	    
+    88	    print('Model save dir: ', model_conf.ckpt_dir)
+    89	
+    90	    weight_col = model_conf.weight_col if hasattr(model_conf, 'weight_col') else None
+    91	    print(f'Sample weight column: {weight_col}')
+    92	    
+    93	    train_set, valid_set, test_set = create_geometric_dataset(train_path=model_conf.train_path,
+    94	                                                                valid_path=model_conf.valid_path,
+    95	                                                                test_path=model_conf.test_path,
+    96	                                                                protein_gvp_feat=model_conf.protein_gvp_feat, 
+    97	                                                                rxn_fp_path=model_conf.rxn_fp, 
+    98	                                                                mol_sdf_dir=model_conf.mol_conformation, 
+    99	                                                                esm_node_feature_path=model_conf.esm_node_feature, 
+   100	                                                                esm_mean_feature_path=model_conf.esm_mean_feature, 
+   101	                                                                reaction_center_path=model_conf.reaction_center,
+   102	                                                                weight_col=weight_col)
+   103	    
+   104	    test_loader = DataLoader(test_set, batch_size=model_conf.batch_size, shuffle=False, follow_batch=follow_batch)
+    35	
+    36	    device = 'cuda' if torch.cuda.is_available() else 'cpu'
+    37	    
+    38	    if model_conf.model == 'EnzymeCAGE':
+    39	        
+    40	        follow_batch = ['protein', 'reaction_feature', 'esm_feature', 'substrates', 'products']
+    41	        esm_model = None
+    42	        if hasattr(model_conf, 'esm_model'):
+    43	            esm_model = model_conf.esm_model
+    44	        model = EnzymeCAGE(
+    45	            use_esm=model_conf.use_esm,
+    46	            use_structure=model_conf.use_structure,
+    47	            use_drfp=model_conf.use_drfp,
+    48	            use_prods_info=model_conf.use_prods_info,
+    49	            esm_model=esm_model,
+    50	            interaction_method=model_conf.interaction_method,
+    51	            rxn_inner_interaction=model_conf.rxn_inner_interaction,
+    52	            pocket_inner_interaction=model_conf.pocket_inner_interaction,
+    53	            device=device
+    54	        )
+    55	                
+    56	        protein_gvp_feat = load_protein_gvp_data(model_conf.protein_gvp_feat)
+    57	        esm_node_feature = load_pocket_node_feature_data(model_conf.esm_node_feature)
+    58	        
+    59	        infer_dataset = load_geometric_dataset(model_conf.data_path, 
+    60	                                               protein_gvp_feat, 
+    61	                                               model_conf.rxn_fp, 
+    62	                                               model_conf.mol_conformation, 
+    63	                                               esm_node_feature, 
+    64	                                               model_conf.esm_mean_feature, 
+    65	                                               model_conf.reaction_center)
+    66	
+    67	    
+    68	    elif model_conf.model == 'baseline':
+    69	        follow_batch = ['reaction_feature', 'esm_feature']
+    70	        esm_model = None
+    71	        if hasattr(model_conf, 'esm_model'):
+    72	            esm_model = model_conf.esm_model
+    73	        model = Baseline(device=device, esm_model=esm_model)        
+    74	        infer_dataset = load_baseline_dataset(model_conf.data_path, model_conf.rxn_fp, model_conf.esm_mean_feature)
+    75	
+    76	    
+    77	    df_data = pd.read_csv(model_conf.data_path)
+    78	
+     1	model: EnzymeCAGE
+     2	interaction_method: geo-enhanced-interaction
+     3	rxn_inner_interaction: True
+     4	pocket_inner_interaction: True
+     5	
+     6	use_prods_info: False
+     7	use_structure: True
+     8	use_drfp: True
+     9	use_esm: True
+    10	esm_model: ESM-C_600M
+    11	
+    12	seed: 42
+    13	num_epochs: 20
+    14	lr_init: 0.0003
+    15	batch_size: 256
+    16	use_gradient_accumulation: False
+    17	weight_col: null
+    18	label_column_name: Label
+    19	
+    20	train_path: dataset/training/train.csv
+    21	valid_path: dataset/training/valid.csv
+    22	test_path: dataset/training/valid.csv
+    23	ckpt_dir: checkpoints/pretrain/seed_42
+    24	
+    25	pretrain_model: null
+    26	
+    27	### general feature path 
+    28	rxn_fp: dataset/RHEA/2025-02-05/feature/reaction/drfp/rxn2fp.pkl
+    29	protein_gvp_feat: dataset/RHEA/2025-02-05/feature/protein/gvp_feature/gvp_protein_feature.pt
+    30	esm_mean_feature: dataset/RHEA/2025-02-05/feature/protein/ESM-C_600M/protein_level/seq2feature.pkl
+    31	esm_node_feature: dataset/RHEA/2025-02-05/feature/protein/ESM-C_600M/pocket_node_feature/esm_node_feature.pt
+    32	mol_conformation: dataset/RHEA/2025-02-05/feature/reaction/molecule_conformation
+    33	reaction_center: dataset/RHEA/2025-02-05/feature/reaction/reacting_center/reacting_center.pkl

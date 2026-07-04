@@ -1,0 +1,233 @@
+{
+  "alphabet_padding_idx": 1,
+  "blockers": [],
+  "cuda_available": true,
+  "cuda_device_count": 1,
+  "esm_file": "/public/home/acfbwjsi7s/envs/lucapcycle_m2/lib/python3.9/site-packages/esm/__init__.py",
+  "esm_import_ok": true,
+  "esm_version": "2.0.0",
+  "expected_dim": 2560,
+  "host": "f13r4n00",
+  "length_stats": {
+    "max_length": 1000,
+    "min_length": 20,
+    "safe_uid_count_len_le_1022": 107706,
+    "too_long_uid_count_len_gt_1022": 0,
+    "unique_uid_count": 107706
+  },
+  "model_embed_dim": 2560,
+  "model_load_seconds": 42.501,
+  "model_name": "esm2_t36_3B_UR50D",
+  "model_num_layers": 36,
+  "no_luca_pooling_or_m1_m2_concat": true,
+  "no_pocket_extraction_executed": true,
+  "no_training_executed": true,
+  "output_files": {
+    "feature_preview_csv": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1c_tiny_inference/outputs/feature_preview.csv",
+    "node_level_dir": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1c_tiny_inference/outputs/node_level",
+    "sample_seq2feature_pkl": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1c_tiny_inference/outputs/sample_seq2feature.pkl",
+    "selected_uids_csv": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1c_tiny_inference/outputs/selected_uids.csv"
+  },
+  "per_uid_results": [
+    {
+      "batch_tokens_shape": [
+        1,
+        22
+      ],
+      "cuda_peak_allocated_bytes": 11512777216,
+      "cuda_peak_reserved_bytes": 11515461632,
+      "expected_tokens_len": 22,
+      "node_feature_dtype": "float32",
+      "node_feature_finite": true,
+      "node_feature_shape": [
+        20,
+        2560
+      ],
+      "node_mean_abs": 0.08097943663597107,
+      "npz_sha256": "25bba3902ee2c7173027f13a49783bfa39fb249659044ded6b5bbc7cc16c14fa",
+      "npz_size_bytes": 190551,
+      "output_path": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1c_tiny_inference/outputs/node_level/P20903.npz",
+      "seq_mean_abs": 0.0589422807097435,
+      "seq_mean_dtype": "float32",
+      "seq_mean_finite": true,
+      "seq_mean_shape": [
+        2560
+      ],
+      "sequence_length": 20,
+      "status": "PASS",
+      "tokens_len": 22,
+      "trim_rule": "token_representations[0, 1 : tokens_len - 1]",
+      "uid": "P20903",
+      "wall_seconds": 14.845
+    },
+    {
+      "batch_tokens_shape": [
+        1,
+        246
+      ],
+      "cuda_peak_allocated_bytes": 11562835968,
+      "cuda_peak_reserved_bytes": 11578376192,
+      "expected_tokens_len": 246,
+      "node_feature_dtype": "float32",
+      "node_feature_finite": true,
+      "node_feature_shape": [
+        244,
+        2560
+      ],
+      "node_mean_abs": 0.10584163665771484,
+      "npz_sha256": "f00b9c65476fff0862dce4e805ecfb4cae7f6f3116416921254c681d7cf61778",
+      "npz_size_bytes": 2322615,
+      "output_path": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1c_tiny_inference/outputs/node_level/Q7NL66.npz",
+      "seq_mean_abs": 0.043207235634326935,
+      "seq_mean_dtype": "float32",
+      "seq_mean_finite": true,
+      "seq_mean_shape": [
+        2560
+      ],
+      "sequence_length": 244,
+      "status": "PASS",
+      "tokens_len": 246,
+      "trim_rule": "token_representations[0, 1 : tokens_len - 1]",
+      "uid": "Q7NL66",
+      "wall_seconds": 0.466
+    },
+    {
+      "batch_tokens_shape": [
+        1,
+        333
+      ],
+      "cuda_peak_allocated_bytes": 11583514624,
+      "cuda_peak_reserved_bytes": 11611930624,
+      "expected_tokens_len": 333,
+      "node_feature_dtype": "float32",
+      "node_feature_finite": true,
+      "node_feature_shape": [
+        331,
+        2560
+      ],
+      "node_mean_abs": 0.12631915509700775,
+      "npz_sha256": "d7b985f32ac38eaa2574f0286b0351782df93f7e3d9de88ecfce303890d0fd17",
+      "npz_size_bytes": 3147616,
+      "output_path": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1c_tiny_inference/outputs/node_level/B8GXA8.npz",
+      "seq_mean_abs": 0.04662151262164116,
+      "seq_mean_dtype": "float32",
+      "seq_mean_finite": true,
+      "seq_mean_shape": [
+        2560
+      ],
+      "sequence_length": 331,
+      "status": "PASS",
+      "tokens_len": 333,
+      "trim_rule": "token_representations[0, 1 : tokens_len - 1]",
+      "uid": "B8GXA8",
+      "wall_seconds": 0.571
+    },
+    {
+      "batch_tokens_shape": [
+        1,
+        429
+      ],
+      "cuda_peak_allocated_bytes": 11605053952,
+      "cuda_peak_reserved_bytes": 11664359424,
+      "expected_tokens_len": 429,
+      "node_feature_dtype": "float32",
+      "node_feature_finite": true,
+      "node_feature_shape": [
+        427,
+        2560
+      ],
+      "node_mean_abs": 0.12217514216899872,
+      "npz_sha256": "601c4b7e9ba74ee0d7cc97dfe0987c4c0c0e13d6bac1cde2d9e0877b37c71a04",
+      "npz_size_bytes": 4061642,
+      "output_path": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1c_tiny_inference/outputs/node_level/Q5FRT2.npz",
+      "seq_mean_abs": 0.04405050352215767,
+      "seq_mean_dtype": "float32",
+      "seq_mean_finite": true,
+      "seq_mean_shape": [
+        2560
+      ],
+      "sequence_length": 427,
+      "status": "PASS",
+      "tokens_len": 429,
+      "trim_rule": "token_representations[0, 1 : tokens_len - 1]",
+      "uid": "Q5FRT2",
+      "wall_seconds": 0.778
+    },
+    {
+      "batch_tokens_shape": [
+        1,
+        1002
+      ],
+      "cuda_peak_allocated_bytes": 11910546944,
+      "cuda_peak_reserved_bytes": 11957960704,
+      "expected_tokens_len": 1002,
+      "node_feature_dtype": "float32",
+      "node_feature_finite": true,
+      "node_feature_shape": [
+        1000,
+        2560
+      ],
+      "node_mean_abs": 0.11840686947107315,
+      "npz_sha256": "cde95d7682190764b9f11456833405022f10f0e7079de2a4a7cf3dac70105e75",
+      "npz_size_bytes": 9512091,
+      "output_path": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1c_tiny_inference/outputs/node_level/Q6CPV1.npz",
+      "seq_mean_abs": 0.04579447954893112,
+      "seq_mean_dtype": "float32",
+      "seq_mean_finite": true,
+      "seq_mean_shape": [
+        2560
+      ],
+      "sequence_length": 1000,
+      "status": "PASS",
+      "tokens_len": 1002,
+      "trim_rule": "token_representations[0, 1 : tokens_len - 1]",
+      "uid": "Q6CPV1",
+      "wall_seconds": 1.809
+    }
+  ],
+  "python": "/public/home/acfbwjsi7s/envs/lucapcycle_m2/bin/python",
+  "python_version": "3.9.23 (main, Jun  5 2025, 13:40:20) \n[GCC 11.2.0]",
+  "repr_layer": 36,
+  "rows_by_split": {
+    "test": 70816,
+    "train": 623860,
+    "valid": 79563
+  },
+  "sample_size_requested": 5,
+  "scope": "T1-C tiny ESM-3B full-sequence inference; no pocket extraction; no training",
+  "selected_uids": [
+    {
+      "length": 20,
+      "uid": "P20903"
+    },
+    {
+      "length": 244,
+      "uid": "Q7NL66"
+    },
+    {
+      "length": 331,
+      "uid": "B8GXA8"
+    },
+    {
+      "length": 427,
+      "uid": "Q5FRT2"
+    },
+    {
+      "length": 1000,
+      "uid": "Q6CPV1"
+    }
+  ],
+  "seq2feature": {
+    "exists": true,
+    "path": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1c_tiny_inference/outputs/sample_seq2feature.pkl",
+    "sequence_key_count": 5,
+    "sha256": "0b456dd3dd079f455d34c5fdf8a1b8d3da806b82d796746c2cb69709a4ad981e",
+    "size_bytes": 53481
+  },
+  "status": "T1C_PASS_PENDING_LOCAL_REVIEW",
+  "torch_hip_version": "5.4.23392",
+  "torch_home": "/public/home/acfbwjsi7s/.cache/torch",
+  "torch_import_ok": true,
+  "torch_version": "1.13.1",
+  "warnings": []
+}

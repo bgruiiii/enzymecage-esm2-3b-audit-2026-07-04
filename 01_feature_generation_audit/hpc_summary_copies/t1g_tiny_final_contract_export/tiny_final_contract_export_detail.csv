@@ -1,0 +1,5 @@
+UniprotID,status,sequence_length,node_shape,protein_shape,pocket_shape,golden_index_count,bos_cls_selected_count,eos_selected_count,residue_selected_count,node_vs_t1e_max_abs_diff,pocket_vs_t1e_max_abs_diff,pocket_vs_saved_node_slice_max_abs_diff,seq2feature_vs_saved_node_mean_max_abs_diff
+P20903,PASS,20,"[22, 2560]",[2560],"[4, 2560]",4,1,0,3,3.814697265625e-06,9.5367431640625e-07,0.0,0.0
+Q7NL66,PASS,244,"[246, 2560]",[2560],"[34, 2560]",34,1,0,33,7.212162017822266e-06,4.76837158203125e-06,0.0,0.0
+B8GXA8,PASS,331,"[333, 2560]",[2560],"[33, 2560]",33,1,0,32,0.0,0.0,0.0,0.0
+Q6CPV1,PASS,1000,"[1002, 2560]",[2560],"[23, 2560]",23,1,0,22,0.0,0.0,0.0,0.0

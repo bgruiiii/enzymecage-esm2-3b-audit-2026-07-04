@@ -1,0 +1,229 @@
+{
+  "blockers": [
+    "fair_esm_package_not_pip_installed"
+  ],
+  "enzymecage_src": "/public/home/acfbwjsi7s/EnzymeCAGE-master",
+  "esm_pip_installed": false,
+  "expected_model": "esm2_t36_3B_UR50D",
+  "expected_output_dim": 2560,
+  "expected_repr_layer": 36,
+  "function_spans": {
+    "calc_seq_esm_C_feature": {
+      "end_line": 169,
+      "found": true,
+      "function": "calc_seq_esm_C_feature",
+      "preview": "88: def calc_seq_esm_C_feature(data_path, esm_node_feat_dir, esm_mean_feat_path):\n89:     print(\"\\n\", \"#\" * 20, \"Calculating ESM-C feature\", \"#\" * 20, \"\\n\")\n90: \n91:     from esm.models.esmc import ESMC\n92:     from esm.sdk.api import ESMProtein, LogitsConfig\n93: \n94:     # Load ESM-C model\n95:     device = \"cuda\"\n96:     model = ESMC.from_pretrained(\"esmc_600m\").to(device)  # or \"cpu\"\n97: \n98:     df_data = pd.read_csv(data_path)\n99:     uid_to_seq = dict(zip(df_data[UID_COL], df_data[SEQ_COL]))\n100:     os.makedirs(esm_node_feat_dir, exist_ok=True)\n101:     os.makedirs(os.path.dirname(esm_mean_feat_path), exist_ok=True)\n102: \n103:     # To ensure the order\n104:     df_data = df_data.drop_duplicates(UID_COL)\n105: \n106:     uid_list = []\n107:     for uid in df_data[UID_COL].tolist():\n108:         seq = uid_to_seq.get(uid)\n109:         save_path = os.path.join(esm_node_feat_dir, f\"{uid}.npz\")\n110: \n111:         # skip if already exists\n112:         if os.path.exists(save_path):\n113:             continue\n114:         uid_list.append(uid)\n115:     print(f\"\\n{len(uid_list)} proteins to calculate features...\")\n116: \n117:     cnt_fail = 0\n118:     cnt_all = 0\n119:     failed_seqs = []\n120:     failed_uids = []\n121: \n122:     if os.path.exists(esm_mean_feat_path):\n123:         seq_to_feature = pkl.load(open(esm_mean_feat_path, \"rb\"))\n124:     else:\n125:         seq_to_feature = {}\n126: \n127:     for uid in tqdm(uid_list):\n128:         seq = uid_to_seq.get(uid)\n129: \n130:         save_path = os.path.join(esm_node_feat_dir, f\"{uid}.npz\")\n131:         if os.path.exists(save_path):\n132:             continue\n133: \n134:         protein = ESMProtein(sequence=seq)\n135: \n136:         # Extract per-residue representations\n137:         try:\n138:             with torch.no_grad():\n139:                 protein_tensor = model.encode(protein)\n140:                 logits_output = model.logits(\n141:                     protein_tensor, LogitsConfig(sequence=True, return_embeddings=True)\n142:                 )\n143:         except Exception as e:\n144:             print(f\"sequence length: {len(seq)}\")\n145:             print(e)\n146:             cnt_fail += 1\n147:             failed_seqs.append(seq)\n148:             failed_uids.append(uid)\n149:             continue\n150: \n151:         # dim: (n,1152)\n152:         node_feature = logits_output.embeddings[0].cpu()\n153: \n154:         np.savez_compressed(save_path, node_feature=node_feature)\n155: \n156:         seq_to_feature[seq] = node_feature.mean(axis=0)\n157: \n158:         cnt_all += 1\n159: \n160:     with open(esm_mean_feat_path, \"wb\") as f:\n161:         pkl.dump(seq_to_feature, f)\n162: \n163:     print(f\"\\ncnt_fail: {cnt_fail}\")\n164:     df_failed = pd.DataFrame({UID_COL: failed_uids, SEQ_COL: failed_seqs})\n165:     failed_save_path = os.path.join(esm_node_feat_dir, \"failed_proteins.csv\")\n166:     df_failed.to_csv(failed_save_path, index=False)\n167:     print(f\"Save failed proteins to {failed_save_path}\")\n168: ",
+      "start_line": 88
+    },
+    "calc_seq_esm_feature": {
+      "end_line": 261,
+      "found": true,
+      "function": "calc_seq_esm_feature",
+      "preview": "170: def calc_seq_esm_feature(data_path, esm_node_feat_dir, esm_mean_feat_path):\n171:     print(\"\\n\", \"#\" * 20, \"Calculating ESM feature\", \"#\" * 20, \"\\n\")\n172:     import esm\n173: \n174:     # Load ESM-2 model\n175:     device = \"cuda\"\n176: \n177:     print(\"Loading ESM-2 model...\")\n178:     model, alphabet = esm.pretrained.esm2_t33_650M_UR50D()\n179:     batch_converter = alphabet.get_batch_converter()\n180:     model = model.eval().to(device)\n181:     print(\"Molel loading done!\")\n182: \n183:     df_data = pd.read_csv(data_path)\n184:     uid_to_seq = dict(zip(df_data[UID_COL], df_data[SEQ_COL]))\n185:     os.makedirs(esm_node_feat_dir, exist_ok=True)\n186:     os.makedirs(os.path.dirname(esm_mean_feat_path), exist_ok=True)\n187: \n188:     # To ensure the order\n189:     df_data = df_data.drop_duplicates(UID_COL)\n190: \n191:     uid_list = []\n192:     for uid in df_data[UID_COL].tolist():\n193:         seq = uid_to_seq.get(uid)\n194:         save_path = os.path.join(esm_node_feat_dir, f\"{uid}.npz\")\n195: \n196:         # skip if already exists\n197:         if os.path.exists(save_path):\n198:             continue\n199:         uid_list.append(uid)\n200:     print(f\"\\n{len(uid_list)} proteins to calculate features...\")\n201: \n202:     cnt_fail = 0\n203:     cnt_all = 0\n204:     failed_seqs = []\n205:     failed_uids = []\n206: \n207:     if os.path.exists(esm_mean_feat_path):\n208:         seq_to_feature = pkl.load(open(esm_mean_feat_path, \"rb\"))\n209:     else:\n210:         seq_to_feature = {}\n211: \n212:     for uid in tqdm(uid_list):\n213:         seq = uid_to_seq.get(uid)\n214: \n215:         save_path = os.path.join(esm_node_feat_dir, f\"{uid}.npz\")\n216:         if os.path.exists(save_path):\n217:             continue\n218: \n219:         input_data = [(f\"seq{cnt_all}\", seq)]\n220: \n221:         batch_labels, batch_strs, batch_tokens = batch_converter(input_data)\n222:         batch_lens = (batch_tokens != alphabet.padding_idx).sum(1)\n223: \n224:         batch_tokens = batch_tokens.to(device)\n225: \n226:         # Extract per-residue representations\n227:         try:\n228:             with torch.no_grad():\n229:                 results = model(batch_tokens, repr_layers=[33], return_contacts=True)\n230:             token_representations = results[\"representations\"][33]\n231:         except Exception as e:\n232:             print(f\"sequence length: {len(seq)}\")\n233:             print(e)\n234:             cnt_fail += 1\n235:             failed_seqs.append(seq)\n236:             failed_uids.append(uid)\n237:             continue\n238: \n239:         sequence_representations = []\n240:         for i, tokens_len in enumerate(batch_lens):\n241:             sequence_representations.append(\n242:                 token_representations[i, 1 : tokens_len - 1].cpu().numpy()\n243:             )\n244:         node_feature = sequence_representations[0]\n245: \n246:         np.savez_compressed(save_path, node_feature=node_feature)\n247: \n248:         seq_to_feature[seq] = node_feature.mean(axis=0)\n249: \n250:         cnt_all += 1",
+      "start_line": 170
+    },
+    "fix_pocket_esm_pocket_feature_fixed": {
+      "found": false,
+      "function": "get_esm_pocket_feature_fixed"
+    },
+    "get_esm_pocket_feature": {
+      "end_line": 615,
+      "found": true,
+      "function": "get_esm_pocket_feature",
+      "preview": "540: def get_esm_pocket_feature(\n541:     data_path, pocket_info_path, esm_node_feat_dir, save_path, pocket_pdb_dir=None\n542: ):\n543:     df_data = pd.read_csv(data_path)\n544:     df_data[UID_COL] = df_data[UID_COL].astype(str)\n545:     uid_to_sequence = dict(df_data[[UID_COL, SEQ_COL]].drop_duplicates().values)\n546: \n547:     df_pocket_data = pd.read_csv(pocket_info_path)\n548:     uids = [str(each) for each in df_pocket_data[UID_COL].values]\n549:     uid_to_pocket = dict(zip(uids, df_pocket_data[\"pocket_residues\"]))\n550:     esm_file_list = [\n551:         each for each in tranverse_folder(esm_node_feat_dir) if each.endswith(\".npz\")\n552:     ]\n553: \n554:     uid_to_pocket_node_feature = {}\n555:     failed_records = []\n556:     for filepath in tqdm(esm_file_list):\n557:         uid = os.path.basename(filepath).replace(\".npz\", \"\")\n558:         if uid in uid_to_pocket_node_feature:\n559:             continue\n560:         if not filepath.endswith(\"npz\"):\n561:             continue\n562: \n563:         esm_node_feature = np.load(filepath)[\"node_feature\"]\n564:         pocket_residue_ids = uid_to_pocket.get(uid)\n565:         if pd.isna(pocket_residue_ids):\n566:             continue\n567: \n568:         full_sequence = uid_to_sequence.get(uid)\n569:         if not isinstance(full_sequence, str):\n570:             failed_records.append({UID_COL: uid, \"error\": \"full sequence not found\"})\n571:             continue\n572: \n573:         if pocket_pdb_dir is None:\n574:             failed_records.append(\n575:                 {UID_COL: uid, \"error\": \"pocket PDB directory not provided\"}\n576:             )\n577:             continue\n578: \n579:         pocket_pdb_file = os.path.join(pocket_pdb_dir, f\"{uid}.pdb\")\n580:         if not os.path.exists(pocket_pdb_file):\n581:             failed_records.append({UID_COL: uid, \"error\": \"pocket PDB file not found\"})\n582:             continue\n583: \n584:         try:\n585:             pocket_residue_ids = parse_pocket_residue_ids(pocket_residue_ids)\n586:             residue_records = load_pocket_residue_records(pocket_pdb_file)\n587:             sequence_indices, _ = infer_sequence_indices_from_sequence(\n588:                 full_sequence, residue_records, pocket_residue_ids\n589:             )\n590:             if max(sequence_indices) >= esm_node_feature.shape[0]:\n591:                 raise ValueError(\n592:                     f\"mapped index {max(sequence_indices)} exceeds ESM feature length \"\n593:                     f\"{esm_node_feature.shape[0]}\"\n594:                 )\n595:             pocket_node_feature = esm_node_feature[sequence_indices]\n596:         except Exception as e:\n597:             failed_records.append({UID_COL: uid, \"error\": str(e)})\n598:             continue\n599: \n600:         uid_to_pocket_node_feature[uid] = pocket_node_feature\n601: \n602:     torch.save(uid_to_pocket_node_feature, save_path)\n603:     print(f\"Save esm feature of {len(uid_to_pocket_node_feature)} pockets to {save_path}\\n\")\n604: \n605:     if failed_records:\n606:         failed_save_path = os.path.join(\n607:             os.path.dirname(save_path), \"failed_esm_pocket_feature_uids.csv\"\n608:         )\n609:         pd.DataFrame(failed_records).to_csv(failed_save_path, index=False)\n610:         print(\n611:             f\"Failed to extract ESM pocket features for {len(failed_records)} proteins. \"\n612:             f\"Saved to {failed_save_path}\"\n613:         )\n614: \n615: ",
+      "start_line": 540
+    }
+  },
+  "gpu_info": {
+    "hygon_gpu_check": {
+      "cmd": [
+        "bash",
+        "-lc",
+        "ls /dev/kfd 2>/dev/null && echo 'DCU device found' || echo 'No DCU device on this node'"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "No DCU device on this node\n"
+    },
+    "nvidia_smi": {
+      "cmd": [
+        "bash",
+        "-lc",
+        "nvidia-smi 2>&1 || echo 'nvidia-smi not available'"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "bash: nvidia-smi: command not found\nnvidia-smi not available\n"
+    },
+    "rocm_smi": {
+      "cmd": [
+        "bash",
+        "-lc",
+        "rocm-smi 2>&1 || echo 'rocm-smi not available'"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "There are no card\nrocm-smi not available\n"
+    }
+  },
+  "host": "login04",
+  "inspected_files": [
+    {
+      "exists": true,
+      "path": "/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/main.py",
+      "sha256": "816863072bfe502f14d5dfc632d48d938cf1cb4f26ea693da06b4e777aaea2da",
+      "size_bytes": 26859
+    },
+    {
+      "exists": false,
+      "path": "/public/home/acfbwjsi7s/EnzymeCAGE-master/feature/fix_pocket_esm_mismatch.py",
+      "sha256": null,
+      "size_bytes": null
+    },
+    {
+      "exists": true,
+      "path": "/public/home/acfbwjsi7s/EnzymeCAGE-master/enzymecage/model.py",
+      "sha256": "e7a765b79353ad01fbd19bfa798acafd8558806f3f666df6f4e2fa1ae1e305bd",
+      "size_bytes": 14378
+    },
+    {
+      "exists": true,
+      "path": "/public/home/acfbwjsi7s/EnzymeCAGE-master/enzymecage/dataset/geometric.py",
+      "sha256": "8428fae9fe3d8debf0571e4421f466d878a075d6c39e90acad2773832639906e",
+      "size_bytes": 17541
+    },
+    {
+      "exists": true,
+      "path": "/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/llm/esm/predict_embedding.py",
+      "sha256": "c56b4ed13440b383f65e0f6df08778af40148b88cf9e5c12f1e78d408d08dc63",
+      "size_bytes": 33260
+    },
+    {
+      "exists": true,
+      "path": "/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/encoder.py",
+      "sha256": "84e176e65a1791237c8206dceffc9eb57a079ad48e20fc217dbd47c2a6805ed4",
+      "size_bytes": 32187
+    },
+    {
+      "exists": true,
+      "path": "/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3/src/lucaprot/models/lucaprot.py",
+      "sha256": "379e5d210efd265da358160ae9854df969964f2566b28c4b5e27e17b39cdf5e3",
+      "size_bytes": 32031
+    },
+    {
+      "exists": true,
+      "path": "/public/home/acfbwjsi7s/lucapcycle_seq_matrix_m1_m2_official_2026-06-26/features/gateF3_full195743_embeddings_20260628_195812/scripts/export_feature_shard.py",
+      "sha256": "34da9c45895bd87072fa04d94893940e9f782b7893505d586cecd2c9405887da",
+      "size_bytes": 15689
+    }
+  ],
+  "key_findings": {
+    "enzymecage_has_esm2_650M_branch": true,
+    "enzymecage_has_esmc_600M_branch": true,
+    "enzymecage_missing_esm2_3B_branch": true,
+    "esm2_3b_contact_model_cached": true,
+    "esm2_3b_weights_cached": true,
+    "fair_esm_pip_installed": false,
+    "luca_has_3B_loader": true,
+    "luca_special_token_trimming": true
+  },
+  "line_reference_count": 139,
+  "luca_m1_feature_root": "/public/home/acfbwjsi7s/lucapcycle_seq_matrix_m1_m2_official_2026-06-26/features/gateF3_full195743_embeddings_20260628_195812",
+  "luca_src": "/public/home/acfbwjsi7s/LucaPCycle-3/LucaPCycle-3",
+  "model_cache": {
+    "cache_dir": "/public/home/acfbwjsi7s/.cache/torch/hub/checkpoints",
+    "exists": true,
+    "files": [
+      {
+        "name": "esm2_t36_3B_UR50D-contact-regression.pt",
+        "size_bytes": 6759,
+        "size_human": "0.0 MB"
+      },
+      {
+        "name": "esm2_t36_3B_UR50D.pt",
+        "size_bytes": 5678116398,
+        "size_human": "5.29 GB"
+      }
+    ],
+    "has_contact_model": true,
+    "has_main_model": true
+  },
+  "next_step_if_pass": "T1-C tiny 5-UID ESM-3B inference dry run on COMPUTE NODE (not login node)",
+  "no_download_executed": true,
+  "no_model_load_or_inference_executed": true,
+  "platform": "Linux-3.10.0-957.el7.x86_64-x86_64-with-glibc2.17",
+  "python_envs": [
+    {
+      "probe": {},
+      "python": "/public/home/acfbwjsi7s/envs/lucapcycle_m2/bin/python",
+      "raw": {
+        "cmd": [
+          "/public/home/acfbwjsi7s/envs/lucapcycle_m2/bin/python",
+          "-c",
+          "\nimport json, sys, importlib\nout = {\"executable\": sys.executable, \"version\": sys.version}\nfor name in [\"torch\", \"esm\", \"fair_esm\"]:\n    try:\n        mod = importlib.import_module(name)\n        out[name] = {\"import_ok\": True, \"file\": getattr(mod, \"__file__\", None), \"version\": getattr(mod, \"__version__\", None)}\n    except Exception as e:\n        out[name] = {\"import_ok\": False, \"error\": repr(e)}\ntry:\n    import esm.pretrained as pt\n    names = sorted(dir(pt))\n    out[\"esm_pretrained\"] = {\n        \"file\": getattr(pt, \"__file__\", None),\n        \"esm2_or_3b_names\": [n for n in names if \"esm2\" in n.lower() or \"3b\" in n.lower()],\n        \"has_esm2_t36_3B_UR50D\": hasattr(pt, \"esm2_t36_3B_UR50D\"),\n        \"has_esm2_t33_650M_UR50D\": hasattr(pt, \"esm2_t33_650M_UR50D\"),\n    }\nexcept Exception as e:\n    out[\"esm_pretrained\"] = {\"error\": repr(e)}\n# Also check if fair-esm is pip-installed\ntry:\n    result = __import__(\"subprocess\").run(\n        [sys.executable, \"-m\", \"pip\", \"show\", \"fair-esm\"],\n        capture_output=True, text=True, timeout=15\n    )\n    out[\"fair_esm_pip\"] = {\"installed\": result.returncode == 0, \"info\": result.stdout[:500]}\nexcept Exception as e:\n    out[\"fair_esm_pip\"] = {\"error\": repr(e)}\nprint(json.dumps(out, indent=2, sort_keys=True))\n"
+        ],
+        "returncode": -11,
+        "stderr": "",
+        "stdout": ""
+      }
+    },
+    {
+      "probe": {
+        "esm": {
+          "error": "ImportError('No module named esm',)",
+          "import_ok": false
+        },
+        "esm_pretrained": {
+          "error": "ImportError('No module named esm.pretrained',)"
+        },
+        "executable": "/usr/bin/python",
+        "fair_esm": {
+          "error": "ImportError('No module named fair_esm',)",
+          "import_ok": false
+        },
+        "fair_esm_pip": {
+          "error": "AttributeError(\"'module' object has no attribute 'run'\",)"
+        },
+        "torch": {
+          "error": "ImportError('No module named torch',)",
+          "import_ok": false
+        },
+        "version": "2.7.5 (default, Oct 30 2018, 23:45:53) \n[GCC 4.8.5 20150623 (Red Hat 4.8.5-36)]"
+      },
+      "python": "/usr/bin/python",
+      "raw": {
+        "cmd": [
+          "/usr/bin/python",
+          "-c",
+          "\nimport json, sys, importlib\nout = {\"executable\": sys.executable, \"version\": sys.version}\nfor name in [\"torch\", \"esm\", \"fair_esm\"]:\n    try:\n        mod = importlib.import_module(name)\n        out[name] = {\"import_ok\": True, \"file\": getattr(mod, \"__file__\", None), \"version\": getattr(mod, \"__version__\", None)}\n    except Exception as e:\n        out[name] = {\"import_ok\": False, \"error\": repr(e)}\ntry:\n    import esm.pretrained as pt\n    names = sorted(dir(pt))\n    out[\"esm_pretrained\"] = {\n        \"file\": getattr(pt, \"__file__\", None),\n        \"esm2_or_3b_names\": [n for n in names if \"esm2\" in n.lower() or \"3b\" in n.lower()],\n        \"has_esm2_t36_3B_UR50D\": hasattr(pt, \"esm2_t36_3B_UR50D\"),\n        \"has_esm2_t33_650M_UR50D\": hasattr(pt, \"esm2_t33_650M_UR50D\"),\n    }\nexcept Exception as e:\n    out[\"esm_pretrained\"] = {\"error\": repr(e)}\n# Also check if fair-esm is pip-installed\ntry:\n    result = __import__(\"subprocess\").run(\n        [sys.executable, \"-m\", \"pip\", \"show\", \"fair-esm\"],\n        capture_output=True, text=True, timeout=15\n    )\n    out[\"fair_esm_pip\"] = {\"installed\": result.returncode == 0, \"info\": result.stdout[:500]}\nexcept Exception as e:\n    out[\"fair_esm_pip\"] = {\"error\": repr(e)}\nprint(json.dumps(out, indent=2, sort_keys=True))\n"
+        ],
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "{\n  \"esm\": {\n    \"error\": \"ImportError('No module named esm',)\", \n    \"import_ok\": false\n  }, \n  \"esm_pretrained\": {\n    \"error\": \"ImportError('No module named esm.pretrained',)\"\n  }, \n  \"executable\": \"/usr/bin/python\", \n  \"fair_esm\": {\n    \"error\": \"ImportError('No module named fair_esm',)\", \n    \"import_ok\": false\n  }, \n  \"fair_esm_pip\": {\n    \"error\": \"AttributeError(\\\"'module' object has no attribute 'run'\\\",)\"\n  }, \n  \"torch\": {\n    \"error\": \"ImportError('No module named torch',)\", \n    \"import_ok\": false\n  }, \n  \"version\": \"2.7.5 (default, Oct 30 2018, 23:45:53) \\n[GCC 4.8.5 20150623 (Red Hat 4.8.5-36)]\"\n}\n"
+      }
+    }
+  ],
+  "python_executable_running_audit": "/public/home/acfbwjsi7s/envs/lucapcycle_m2/bin/python",
+  "recommended_architecture_reuse": {
+    "do_not_reuse_from_luca": [
+      "GlobalMaskValueAttentionPooling1D",
+      "embedding_linear / LucaProt downstream layers",
+      "embedding_pooled_vec, seq_pooled_vec, concat_pooled_vec"
+    ],
+    "reuse_from_enzymecage": [
+      "node_level/{uid}.npz with key node_feature",
+      "mean pooling into protein_level/seq2feature.pkl keyed by sequence",
+      "pocket extraction into pocket_node_feature/esm_node_feature.pt keyed by UID",
+      "GVP-vs-ESM pocket node-count alignment"
+    ],
+    "reuse_from_luca": [
+      "ESM-2 3B loader/tokenizer/per-residue representation extraction only",
+      "special-token trimming logic before pooling"
+    ]
+  },
+  "scope": "T1-A read-only ESM-3B code/environment audit; no inference; no feature generation",
+  "status": "T1A_BLOCKED",
+  "timestamp": "2026-07-03T16:17:01",
+  "torch_rocm_login_node_issue": false,
+  "warnings": []
+}

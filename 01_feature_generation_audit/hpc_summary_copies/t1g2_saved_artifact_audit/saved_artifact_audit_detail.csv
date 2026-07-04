@@ -1,0 +1,6 @@
+UniprotID,status,sequence_length,node_shape,seq2feature_shape,pocket_shape,golden_index_count,bos_cls_selected_count,eos_selected_count,residue_selected_count,seq2feature_vs_node_mean_max_abs_diff,pocket_vs_node_slice_max_abs_diff,pocket_vs_t1e_max_abs_diff,pocket_vs_t1e_mean_abs_diff,full_node_vs_t1e_max_abs_diff_metric_only,full_node_vs_t1e_mean_abs_diff_metric_only,full_node_vs_t1e_num_gt_1e5_metric_only
+P20903,PASS,20,"[22, 2560]",[2560],"[4, 2560]",4,1,0,3,0.0,0.0,9.5367431640625e-07,1.0916421899764828e-07,3.814697265625e-06,1.5120716057026584e-07,0
+Q7NL66,PASS,244,"[246, 2560]",[2560],"[34, 2560]",34,1,0,33,0.0,0.0,4.76837158203125e-06,3.4555264960545173e-07,7.212162017822266e-06,3.833161770216975e-07,0
+B8GXA8,PASS,331,"[333, 2560]",[2560],"[33, 2560]",33,1,0,32,0.0,0.0,0.0,0.0,0.0,0.0,0
+Q5FRT2,PASS,427,"[429, 2560]",[2560],"[19, 2560]",19,1,0,18,0.0,0.0,3.814697265625e-06,2.2134786092919967e-07,1.1444091796875e-05,2.958082632176229e-07,1
+Q6CPV1,PASS,1000,"[1002, 2560]",[2560],"[23, 2560]",23,1,0,22,0.0,0.0,0.0,0.0,0.0,0.0,0

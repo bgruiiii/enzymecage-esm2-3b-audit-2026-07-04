@@ -1,0 +1,9 @@
+logs/t1d_116412962.err	0 bytes
+logs/t1d_116412962.out	7429 bytes
+outputs/esm3b_pocket_node_counts.csv	1188 bytes
+outputs/sample_esm_node_feature.pt	1159115 bytes
+p0_esm3b_t1d_tiny_pocket_audit.json	7138 bytes
+P0_ESM3B_T1D_TINY_POCKET_AUDIT.md	482 bytes
+RETURN_PACKAGE_SIZE.txt	144 bytes
+scripts/esm3b_t1d_tiny_pocket.py	14399 bytes
+scripts/run_t1d_tiny_pocket.sbatch	2974 bytes

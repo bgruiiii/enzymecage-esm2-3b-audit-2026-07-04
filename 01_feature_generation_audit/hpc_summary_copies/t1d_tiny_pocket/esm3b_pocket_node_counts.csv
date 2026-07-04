@@ -1,0 +1,6 @@
+UniprotID,esm3b_pocket_node_count,gvp_node_count,old_esmc_pocket_node_count,gvp_edge_count,pocket_feature_shape,gvp_shard,pdb_file
+P20903,4,4,4,12,"[4, 2560]",gvp_part_0087.pt,/public/home/acfbwjsi7s/bio_vector_full_run_2026-06-04/data/reaction_enzyme_microbe_training_clean_2026-06-01_LOCAL/features/enzyme/pocket_pdb/P20903_pocket.pdb
+Q7NL66,34,34,34,1020,"[34, 2560]",gvp_part_0158.pt,/public/home/acfbwjsi7s/bio_vector_full_run_2026-06-04/data/reaction_enzyme_microbe_training_clean_2026-06-01_LOCAL/features/enzyme/pocket_pdb/Q7NL66_pocket.pdb
+B8GXA8,33,33,33,990,"[33, 2560]",gvp_part_0064.pt,/public/home/acfbwjsi7s/bio_vector_full_run_2026-06-04/data/reaction_enzyme_microbe_training_clean_2026-06-01_LOCAL/features/enzyme/pocket_pdb/B8GXA8_pocket.pdb
+Q5FRT2,19,19,19,342,"[19, 2560]",gvp_part_0139.pt,/public/home/acfbwjsi7s/bio_vector_full_run_2026-06-04/data/reaction_enzyme_microbe_training_clean_2026-06-01_LOCAL/features/enzyme/pocket_pdb/Q5FRT2_pocket.pdb
+Q6CPV1,23,23,23,506,"[23, 2560]",gvp_part_0149.pt,/public/home/acfbwjsi7s/bio_vector_full_run_2026-06-04/data/reaction_enzyme_microbe_training_clean_2026-06-01_LOCAL/features/enzyme/pocket_pdb/Q6CPV1_pocket.pdb

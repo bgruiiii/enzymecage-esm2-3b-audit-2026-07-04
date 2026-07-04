@@ -1,0 +1,6 @@
+UniprotID,status,sequence_length,golden_index_count,golden_min_index,golden_max_index,golden_indices_json,old_count,gvp_count,t1d_bad_prefix,legacy_first20_equals_golden,max_vector_match_abs_diff
+P20903,PASS,20,4,0,3,"[2, 3, 0, 1]",4,4,True,False,0.0
+Q7NL66,PASS,244,34,0,33,"[14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]",34,34,True,False,0.0
+B8GXA8,PASS,331,33,0,32,"[10, 11, 12, 13, 0, 14, 15, 16, 17, 18, 19, 20, 1, 21, 22, 23, 24, 25, 2, 3, 4, 26, 5, 27, 28, 29, 30, 31, 32, 6, 7, 8, 9]",33,33,True,False,0.0
+Q5FRT2,PASS,427,19,0,18,"[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]",19,19,True,False,0.0
+Q6CPV1,PASS,1000,23,0,22,"[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]",23,23,True,False,0.0

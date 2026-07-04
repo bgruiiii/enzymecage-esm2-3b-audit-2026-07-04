@@ -1,0 +1,6 @@
+UniprotID,status,sequence_length,golden_index_count,bos_cls_selected_count,eos_selected_count,residue_selected_count,selected_symbol_string_first60,residue_positions_first30,sliced_vs_t1e_max_abs_diff,t1d_vs_t1d3_max_abs_diff,t1e_untrimmed_vs_t1d_trimmed_max_abs_diff
+P20903,PASS,20,4,1,0,3,DN<BOS/CLS>S,"[2, 3, 1]",0.0,0.0,2.5636367797851562
+Q7NL66,PASS,244,34,1,0,33,QSSFDLQSLTIPAGLDYRIS<BOS/CLS>MYRPFLEHLQQKL,"[14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]",0.0,0.0,3.1871886253356934
+B8GXA8,PASS,331,33,1,0,32,GLVG<BOS/CLS>DIGGTNAMRFALVDGNEHFDGQDPSGGL,"[10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 1, 21, 22, 23, 24, 25, 2, 3, 4, 26, 5, 27, 28, 29, 30, 31, 32, 6, 7]",0.0,0.0,3.9237513542175293
+Q5FRT2,PASS,427,19,1,0,18,<BOS/CLS>MVTSCCSGSMSEAGHILD,"[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]",0.0,0.0,2.6077752113342285
+Q6CPV1,PASS,1000,23,1,0,22,<BOS/CLS>MVIASLESTHAISTSIVLSSDL,"[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]",0.0,0.0,3.1146068572998047

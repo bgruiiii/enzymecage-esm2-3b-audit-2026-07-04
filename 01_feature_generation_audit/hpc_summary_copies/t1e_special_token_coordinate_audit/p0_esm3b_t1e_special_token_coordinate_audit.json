@@ -1,0 +1,427 @@
+{
+  "alphabet_cls_idx": 0,
+  "alphabet_eos_idx": 2,
+  "alphabet_padding_idx": 1,
+  "blockers": [],
+  "device": "cuda",
+  "esm_version": "2.0.0",
+  "golden_indices_csv": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1d3_golden_index_tiny_pocket/outputs/golden_pocket_indices.csv",
+  "host": "f13r4n00",
+  "model_name": "esm2_t36_3B_UR50D",
+  "no_training_executed": true,
+  "old_seq2feature": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/feature/protein/ESM-C_600M/protein_level/seq2feature.pkl",
+  "outputs": {
+    "detail_csv": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1e_special_token_coordinate_audit/outputs/special_token_coordinate_detail.csv",
+    "detail_csv_sha256": "dbb343e738da9540111e7747fb3bfe64cc78fb677869a2113d027fee4f07b5df",
+    "detail_csv_size_bytes": 1206,
+    "untrimmed_node_dir": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1e_special_token_coordinate_audit/outputs/untrimmed_node_level",
+    "untrimmed_pocket_pt": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1e_special_token_coordinate_audit/outputs/sample_esm2_3b_untrimmed_pocket_node_feature.pt",
+    "untrimmed_pocket_pt_exists": true,
+    "untrimmed_pocket_pt_sha256": "f35831df6c25e9fe3cf958b2e868ea39e8801c3ea49bbf0c196ea04ff3f91535",
+    "untrimmed_pocket_pt_size_bytes": 1159262
+  },
+  "per_uid_results": [
+    {
+      "esm2_cls_idx": 0,
+      "esm2_eos_idx": 2,
+      "esm2_first_token_is_cls": true,
+      "esm2_last_token_is_eos": true,
+      "esm2_token_ids_first10": [
+        0,
+        8,
+        13,
+        17,
+        8,
+        7,
+        7,
+        4,
+        10,
+        19
+      ],
+      "esm2_token_ids_last10": [
+        6,
+        9,
+        19,
+        8,
+        19,
+        14,
+        7,
+        7,
+        13,
+        2
+      ],
+      "esm2_tokens_len": 22,
+      "esm2_trimmed_shape": [
+        20,
+        2560
+      ],
+      "esm2_untrimmed_shape": [
+        22,
+        2560
+      ],
+      "golden_index_count": 4,
+      "golden_indices_first20": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "old_pocket_node_shape": [
+        4,
+        1152
+      ],
+      "old_seq2_matches_all_L_plus_2_mean_max_abs_diff": 0.0,
+      "old_seq2_matches_trimmed_L_mean_max_abs_diff": 0.07307110726833344,
+      "old_seq2feature_shape": [
+        1152
+      ],
+      "old_sequence_node_shape": [
+        22,
+        1152
+      ],
+      "sequence_length": 20,
+      "status": "PASS",
+      "t1d_vs_t1d3_max_abs_diff": 0.0,
+      "trimmed_numeric_golden_vs_t1d_max_abs_diff": 2.86102294921875e-06,
+      "uid": "P20903",
+      "untrimmed_golden_vs_t1d_max_abs_diff": 2.5636367797851562,
+      "untrimmed_node_npz": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1e_special_token_coordinate_audit/outputs/untrimmed_node_level/P20903.npz"
+    },
+    {
+      "esm2_cls_idx": 0,
+      "esm2_eos_idx": 2,
+      "esm2_first_token_is_cls": true,
+      "esm2_last_token_is_eos": true,
+      "esm2_token_ids_first10": [
+        0,
+        20,
+        19,
+        10,
+        14,
+        18,
+        4,
+        9,
+        21,
+        4
+      ],
+      "esm2_token_ids_last10": [
+        14,
+        4,
+        5,
+        7,
+        6,
+        16,
+        14,
+        6,
+        10,
+        2
+      ],
+      "esm2_tokens_len": 246,
+      "esm2_trimmed_shape": [
+        244,
+        2560
+      ],
+      "esm2_untrimmed_shape": [
+        246,
+        2560
+      ],
+      "golden_index_count": 34,
+      "golden_indices_first20": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "old_pocket_node_shape": [
+        34,
+        1152
+      ],
+      "old_seq2_matches_all_L_plus_2_mean_max_abs_diff": 0.0,
+      "old_seq2_matches_trimmed_L_mean_max_abs_diff": 0.006410669535398483,
+      "old_seq2feature_shape": [
+        1152
+      ],
+      "old_sequence_node_shape": [
+        246,
+        1152
+      ],
+      "sequence_length": 244,
+      "status": "PASS",
+      "t1d_vs_t1d3_max_abs_diff": 0.0,
+      "trimmed_numeric_golden_vs_t1d_max_abs_diff": 4.76837158203125e-06,
+      "uid": "Q7NL66",
+      "untrimmed_golden_vs_t1d_max_abs_diff": 3.1871886253356934,
+      "untrimmed_node_npz": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1e_special_token_coordinate_audit/outputs/untrimmed_node_level/Q7NL66.npz"
+    },
+    {
+      "esm2_cls_idx": 0,
+      "esm2_eos_idx": 2,
+      "esm2_first_token_is_cls": true,
+      "esm2_last_token_is_eos": true,
+      "esm2_token_ids_first10": [
+        0,
+        20,
+        13,
+        6,
+        17,
+        21,
+        8,
+        6,
+        6,
+        4
+      ],
+      "esm2_token_ids_last10": [
+        11,
+        14,
+        9,
+        6,
+        10,
+        5,
+        5,
+        7,
+        8,
+        2
+      ],
+      "esm2_tokens_len": 333,
+      "esm2_trimmed_shape": [
+        331,
+        2560
+      ],
+      "esm2_untrimmed_shape": [
+        333,
+        2560
+      ],
+      "golden_index_count": 33,
+      "golden_indices_first20": [
+        10,
+        11,
+        12,
+        13,
+        0,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        1,
+        21,
+        22,
+        23,
+        24,
+        25,
+        2,
+        3
+      ],
+      "old_pocket_node_shape": [
+        33,
+        1152
+      ],
+      "old_seq2_matches_all_L_plus_2_mean_max_abs_diff": 0.0,
+      "old_seq2_matches_trimmed_L_mean_max_abs_diff": 0.0048228539526462555,
+      "old_seq2feature_shape": [
+        1152
+      ],
+      "old_sequence_node_shape": [
+        333,
+        1152
+      ],
+      "sequence_length": 331,
+      "status": "PASS",
+      "t1d_vs_t1d3_max_abs_diff": 0.0,
+      "trimmed_numeric_golden_vs_t1d_max_abs_diff": 0.0,
+      "uid": "B8GXA8",
+      "untrimmed_golden_vs_t1d_max_abs_diff": 3.9237513542175293,
+      "untrimmed_node_npz": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1e_special_token_coordinate_audit/outputs/untrimmed_node_level/B8GXA8.npz"
+    },
+    {
+      "esm2_cls_idx": 0,
+      "esm2_eos_idx": 2,
+      "esm2_first_token_is_cls": true,
+      "esm2_last_token_is_eos": true,
+      "esm2_token_ids_first10": [
+        0,
+        20,
+        7,
+        11,
+        8,
+        23,
+        23,
+        8,
+        6,
+        8
+      ],
+      "esm2_token_ids_last10": [
+        7,
+        12,
+        6,
+        11,
+        6,
+        16,
+        7,
+        10,
+        6,
+        2
+      ],
+      "esm2_tokens_len": 429,
+      "esm2_trimmed_shape": [
+        427,
+        2560
+      ],
+      "esm2_untrimmed_shape": [
+        429,
+        2560
+      ],
+      "golden_index_count": 19,
+      "golden_indices_first20": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "old_pocket_node_shape": [
+        19,
+        1152
+      ],
+      "old_seq2_matches_all_L_plus_2_mean_max_abs_diff": 0.0,
+      "old_seq2_matches_trimmed_L_mean_max_abs_diff": 0.004204124212265015,
+      "old_seq2feature_shape": [
+        1152
+      ],
+      "old_sequence_node_shape": [
+        429,
+        1152
+      ],
+      "sequence_length": 427,
+      "status": "PASS",
+      "t1d_vs_t1d3_max_abs_diff": 0.0,
+      "trimmed_numeric_golden_vs_t1d_max_abs_diff": 2.86102294921875e-06,
+      "uid": "Q5FRT2",
+      "untrimmed_golden_vs_t1d_max_abs_diff": 2.6077752113342285,
+      "untrimmed_node_npz": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1e_special_token_coordinate_audit/outputs/untrimmed_node_level/Q5FRT2.npz"
+    },
+    {
+      "esm2_cls_idx": 0,
+      "esm2_eos_idx": 2,
+      "esm2_first_token_is_cls": true,
+      "esm2_last_token_is_eos": true,
+      "esm2_token_ids_first10": [
+        0,
+        20,
+        7,
+        12,
+        5,
+        8,
+        4,
+        9,
+        8,
+        11
+      ],
+      "esm2_token_ids_last10": [
+        10,
+        4,
+        15,
+        8,
+        8,
+        18,
+        9,
+        8,
+        16,
+        2
+      ],
+      "esm2_tokens_len": 1002,
+      "esm2_trimmed_shape": [
+        1000,
+        2560
+      ],
+      "esm2_untrimmed_shape": [
+        1002,
+        2560
+      ],
+      "golden_index_count": 23,
+      "golden_indices_first20": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "old_pocket_node_shape": [
+        23,
+        1152
+      ],
+      "old_seq2_matches_all_L_plus_2_mean_max_abs_diff": 0.0,
+      "old_seq2_matches_trimmed_L_mean_max_abs_diff": 0.0016585513949394226,
+      "old_seq2feature_shape": [
+        1152
+      ],
+      "old_sequence_node_shape": [
+        1002,
+        1152
+      ],
+      "sequence_length": 1000,
+      "status": "PASS",
+      "t1d_vs_t1d3_max_abs_diff": 0.0,
+      "trimmed_numeric_golden_vs_t1d_max_abs_diff": 0.0,
+      "uid": "Q6CPV1",
+      "untrimmed_golden_vs_t1d_max_abs_diff": 3.1146068572998047,
+      "untrimmed_node_npz": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1e_special_token_coordinate_audit/outputs/untrimmed_node_level/Q6CPV1.npz"
+    }
+  ],
+  "python": "/public/home/acfbwjsi7s/envs/lucapcycle_m2/bin/python",
+  "python_version": "3.9.23 (main, Jun  5 2025, 13:40:20) \n[GCC 11.2.0]",
+  "repr_layer": 36,
+  "scope": "T1-E special-token coordinate audit for old ESM-C and new ESM-2 3B",
+  "selected_uid_count": 5,
+  "selected_uids_csv": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1c_tiny_inference/outputs/selected_uids.csv",
+  "status": "T1E_PASS_PENDING_LOCAL_REVIEW",
+  "torch_version": "1.13.1",
+  "warnings": []
+}

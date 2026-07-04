@@ -1,0 +1,165 @@
+{
+  "blockers": [],
+  "golden_indices_csv": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1d3_golden_index_tiny_pocket/outputs/golden_pocket_indices.csv",
+  "host": "f13r4n00",
+  "no_inference_executed": true,
+  "no_training_executed": true,
+  "outputs": {
+    "audited_esm_node_feature_pt": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1g_tiny_final_contract_export/outputs/feature/protein/ESM2_3B/pocket_node_feature/esm_node_feature.pt",
+    "audited_node_dir": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1g_tiny_final_contract_export/outputs/feature/protein/ESM2_3B/node_level",
+    "audited_seq2feature_pkl": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1g_tiny_final_contract_export/outputs/feature/protein/ESM2_3B/protein_level/seq2feature.pkl",
+    "detail_csv": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1g2_saved_artifact_audit/outputs/saved_artifact_audit_detail.csv",
+    "detail_csv_sha256": "c39db235339ff038c227c4c2937a1657fb916a8bf1c1712ff2a1904a3d2830ce",
+    "detail_csv_size_bytes": 1053
+  },
+  "per_uid_results": [
+    {
+      "bos_cls_selected_count": 1,
+      "eos_selected_count": 0,
+      "full_node_vs_t1e_max_abs_diff_metric_only": 3.814697265625e-06,
+      "full_node_vs_t1e_mean_abs_diff_metric_only": 1.5120716057026584e-07,
+      "full_node_vs_t1e_num_gt_1e5_metric_only": 0,
+      "golden_index_count": 4,
+      "node_shape": [
+        22,
+        2560
+      ],
+      "pocket_shape": [
+        4,
+        2560
+      ],
+      "pocket_vs_node_slice_max_abs_diff": 0.0,
+      "pocket_vs_t1e_max_abs_diff": 9.5367431640625e-07,
+      "pocket_vs_t1e_mean_abs_diff": 1.0916421899764828e-07,
+      "residue_selected_count": 3,
+      "seq2feature_shape": [
+        2560
+      ],
+      "seq2feature_vs_node_mean_max_abs_diff": 0.0,
+      "sequence_length": 20,
+      "status": "PASS",
+      "uid": "P20903"
+    },
+    {
+      "bos_cls_selected_count": 1,
+      "eos_selected_count": 0,
+      "full_node_vs_t1e_max_abs_diff_metric_only": 7.212162017822266e-06,
+      "full_node_vs_t1e_mean_abs_diff_metric_only": 3.833161770216975e-07,
+      "full_node_vs_t1e_num_gt_1e5_metric_only": 0,
+      "golden_index_count": 34,
+      "node_shape": [
+        246,
+        2560
+      ],
+      "pocket_shape": [
+        34,
+        2560
+      ],
+      "pocket_vs_node_slice_max_abs_diff": 0.0,
+      "pocket_vs_t1e_max_abs_diff": 4.76837158203125e-06,
+      "pocket_vs_t1e_mean_abs_diff": 3.4555264960545173e-07,
+      "residue_selected_count": 33,
+      "seq2feature_shape": [
+        2560
+      ],
+      "seq2feature_vs_node_mean_max_abs_diff": 0.0,
+      "sequence_length": 244,
+      "status": "PASS",
+      "uid": "Q7NL66"
+    },
+    {
+      "bos_cls_selected_count": 1,
+      "eos_selected_count": 0,
+      "full_node_vs_t1e_max_abs_diff_metric_only": 0.0,
+      "full_node_vs_t1e_mean_abs_diff_metric_only": 0.0,
+      "full_node_vs_t1e_num_gt_1e5_metric_only": 0,
+      "golden_index_count": 33,
+      "node_shape": [
+        333,
+        2560
+      ],
+      "pocket_shape": [
+        33,
+        2560
+      ],
+      "pocket_vs_node_slice_max_abs_diff": 0.0,
+      "pocket_vs_t1e_max_abs_diff": 0.0,
+      "pocket_vs_t1e_mean_abs_diff": 0.0,
+      "residue_selected_count": 32,
+      "seq2feature_shape": [
+        2560
+      ],
+      "seq2feature_vs_node_mean_max_abs_diff": 0.0,
+      "sequence_length": 331,
+      "status": "PASS",
+      "uid": "B8GXA8"
+    },
+    {
+      "bos_cls_selected_count": 1,
+      "eos_selected_count": 0,
+      "full_node_vs_t1e_max_abs_diff_metric_only": 1.1444091796875e-05,
+      "full_node_vs_t1e_mean_abs_diff_metric_only": 2.958082632176229e-07,
+      "full_node_vs_t1e_num_gt_1e5_metric_only": 1,
+      "golden_index_count": 19,
+      "node_shape": [
+        429,
+        2560
+      ],
+      "pocket_shape": [
+        19,
+        2560
+      ],
+      "pocket_vs_node_slice_max_abs_diff": 0.0,
+      "pocket_vs_t1e_max_abs_diff": 3.814697265625e-06,
+      "pocket_vs_t1e_mean_abs_diff": 2.2134786092919967e-07,
+      "residue_selected_count": 18,
+      "seq2feature_shape": [
+        2560
+      ],
+      "seq2feature_vs_node_mean_max_abs_diff": 0.0,
+      "sequence_length": 427,
+      "status": "PASS",
+      "uid": "Q5FRT2"
+    },
+    {
+      "bos_cls_selected_count": 1,
+      "eos_selected_count": 0,
+      "full_node_vs_t1e_max_abs_diff_metric_only": 0.0,
+      "full_node_vs_t1e_mean_abs_diff_metric_only": 0.0,
+      "full_node_vs_t1e_num_gt_1e5_metric_only": 0,
+      "golden_index_count": 23,
+      "node_shape": [
+        1002,
+        2560
+      ],
+      "pocket_shape": [
+        23,
+        2560
+      ],
+      "pocket_vs_node_slice_max_abs_diff": 0.0,
+      "pocket_vs_t1e_max_abs_diff": 0.0,
+      "pocket_vs_t1e_mean_abs_diff": 0.0,
+      "residue_selected_count": 22,
+      "seq2feature_shape": [
+        2560
+      ],
+      "seq2feature_vs_node_mean_max_abs_diff": 0.0,
+      "sequence_length": 1000,
+      "status": "PASS",
+      "uid": "Q6CPV1"
+    }
+  ],
+  "python": "/public/home/acfbwjsi7s/envs/lucapcycle_m2/bin/python",
+  "python_version": "3.9.23 (main, Jun  5 2025, 13:40:20) \n[GCC 11.2.0]",
+  "scope": "T1-G2 saved-artifact audit; no inference; no training",
+  "selected_uid_count": 5,
+  "selected_uids_csv": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1c_tiny_inference/outputs/selected_uids.csv",
+  "status": "T1G2_PASS_PENDING_LOCAL_REVIEW",
+  "t1e_untrimmed_node_dir": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1e_special_token_coordinate_audit/outputs/untrimmed_node_level",
+  "t1e_untrimmed_pocket_pt": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1e_special_token_coordinate_audit/outputs/sample_esm2_3b_untrimmed_pocket_node_feature.pt",
+  "t1g_final_root": "/public/home/acfbwjsi7s/enzymecage_lucapcycle_adapter_data_2026-06-30/p0_esm3b_feature_regen_audits_20260703/t1g_tiny_final_contract_export/outputs/feature/protein/ESM2_3B",
+  "torch_version": "1.13.1",
+  "warnings": [
+    "full_node_repeat_inference_delta:Q5FRT2:1.14441e-05"
+  ]
+}

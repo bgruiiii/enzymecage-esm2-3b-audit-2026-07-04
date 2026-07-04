@@ -1,0 +1,14 @@
+logs/t1g_116459366.err	0 bytes
+logs/t1g_116459366.out	7954 bytes
+outputs/feature/protein/ESM2_3B/node_level/B8GXA8.npz	3410198 bytes
+outputs/feature/protein/ESM2_3B/node_level/P20903.npz	225558 bytes
+outputs/feature/protein/ESM2_3B/node_level/Q5FRT2.npz	4393238 bytes
+outputs/feature/protein/ESM2_3B/node_level/Q6CPV1.npz	10260758 bytes
+outputs/feature/protein/ESM2_3B/node_level/Q7NL66.npz	2519318 bytes
+outputs/feature/protein/ESM2_3B/pocket_node_feature/esm_node_feature.pt	1159002 bytes
+outputs/feature/protein/ESM2_3B/protein_level/seq2feature.pkl	53481 bytes
+outputs/tiny_final_contract_export_detail.csv	663 bytes
+p0_esm3b_t1g_tiny_final_contract_export.json	7807 bytes
+P0_ESM3B_T1G_TINY_FINAL_CONTRACT_EXPORT.md	1091 bytes
+scripts/esm3b_t1g_tiny_final_contract_export.py	14865 bytes
+scripts/run_t1g_tiny_final_contract_export.sbatch	2635 bytes

@@ -1,0 +1,16 @@
+# Large generated feature/model artifacts should not be committed.
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.npy
+*.pkl
+
+# Python/cache noise
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db

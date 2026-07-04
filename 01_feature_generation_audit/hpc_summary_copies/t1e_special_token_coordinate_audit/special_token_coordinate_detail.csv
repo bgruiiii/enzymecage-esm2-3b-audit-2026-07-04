@@ -1,0 +1,6 @@
+UniprotID,status,sequence_length,old_sequence_node_rows,old_sequence_node_delta,old_seq2_all_mean_diff,old_seq2_trimmed_mean_diff,esm2_tokens_len,esm2_untrimmed_rows,esm2_trimmed_rows,first_token_is_cls,last_token_is_eos,golden_indices_first20,t1d_vs_t1d3_max_abs_diff,trimmed_numeric_golden_vs_t1d_max_abs_diff,untrimmed_golden_vs_t1d_max_abs_diff
+P20903,PASS,20,22,2,0.0,0.07307110726833344,22,22,20,True,True,"[2, 3, 0, 1]",0.0,2.86102294921875e-06,2.5636367797851562
+Q7NL66,PASS,244,246,2,0.0,0.006410669535398483,246,246,244,True,True,"[14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]",0.0,4.76837158203125e-06,3.1871886253356934
+B8GXA8,PASS,331,333,2,0.0,0.0048228539526462555,333,333,331,True,True,"[10, 11, 12, 13, 0, 14, 15, 16, 17, 18, 19, 20, 1, 21, 22, 23, 24, 25, 2, 3]",0.0,0.0,3.9237513542175293
+Q5FRT2,PASS,427,429,2,0.0,0.004204124212265015,429,429,427,True,True,"[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]",0.0,2.86102294921875e-06,2.6077752113342285
+Q6CPV1,PASS,1000,1002,2,0.0,0.0016585513949394226,1002,1002,1000,True,True,"[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]",0.0,0.0,3.1146068572998047
